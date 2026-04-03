@@ -1,0 +1,32 @@
+{
+  "scanRange": { "start": 1024, "end": 10000 },
+  "batchSize": 30,
+  "openThresholdMs": 150,
+  "probeTimeoutMs": 2500,
+  "fetchConfirmTimeoutMs": 400,
+  "httpsPorts": [8443, 443],
+  "portHints": {
+    "443": "HTTPS",
+    "1313": "Hugo",
+    "3000": "React / Next.js",
+    "3001": "React (alt)",
+    "3002": "React (alt)",
+    "3333": "Netlify Dev / Nuxt",
+    "4000": "Jekyll / Phoenix",
+    "4200": "Angular",
+    "4321": "Astro",
+    "5000": "Flask / Svelte",
+    "5173": "Vite",
+    "5174": "Vite (alt)",
+    "6006": "Storybook",
+    "8000": "Django / FastAPI",
+    "8001": "Django (alt)",
+    "8080": "Spring Boot / Vue",
+    "8081": "Dev Proxy",
+    "8443": "HTTPS Dev",
+    "8888": "Jupyter",
+    "9000": "SonarQube / PHP",
+    "9090": "Prometheus",
+    "9999": "Static File Server"
+  }
+}
