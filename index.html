@@ -47,7 +47,6 @@
     .hero h1 em{font-style:italic;color:var(--green)}
     .hero-sub{font-size:16px;color:var(--t2);line-height:1.75;max-width:480px;margin:0 auto 12px}
     .hero-sub strong{color:var(--t1);font-weight:600}
-    .hero-tag{font-family:var(--mono);font-size:12px;color:var(--t3);margin-bottom:36px}
 
     /* ── Install ── */
     .install{display:flex;flex-direction:column;align-items:center;gap:12px}
@@ -57,7 +56,6 @@
     .cmd .p{color:var(--t3);user-select:none}
     .cmd-copy{flex-shrink:0;padding:6px 14px;background:var(--green-dim);border:1px solid var(--green-border);border-radius:6px;color:var(--green);font-family:var(--mono);font-size:11px;font-weight:600;cursor:pointer;transition:background .15s}
     .cmd-copy:hover{background:rgba(74,222,128,.18)}
-    .install-note{font-size:12px;color:var(--t3);font-family:var(--mono);text-align:center;line-height:1.6}
 
     /* ── Demo ── */
     .demo{max-width:900px;margin:0 auto;padding:0 24px 72px}
@@ -91,27 +89,6 @@
     .tag-f{background:rgba(96,165,250,.08);color:#93c5fd}
     .tag-m{background:rgba(255,255,255,.04);color:rgba(255,255,255,.25)}
 
-    /* ── Kill ── */
-    .kill{max-width:700px;margin:0 auto;padding:0 24px 64px;text-align:center}
-    .kill h2{font-size:clamp(22px,3.5vw,32px);font-weight:700;letter-spacing:-.02em;margin-bottom:8px}
-    .kill-sub{font-size:14px;color:var(--t2);margin-bottom:16px}
-    .kill-box{display:inline-flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 16px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
-    .kill-box:hover{border-color:var(--red-border);box-shadow:0 0 24px rgba(248,113,113,.05)}
-    .kill-box code{font-family:var(--mono);font-size:12px;color:var(--red)}
-    .kill-copy{flex-shrink:0;padding:5px 12px;background:var(--red-dim);border:1px solid var(--red-border);border-radius:6px;color:var(--red);font-family:var(--mono);font-size:11px;font-weight:600;cursor:pointer;transition:background .15s;border-style:solid}
-    .kill-copy:hover{background:rgba(248,113,113,.14)}
-
-    /* ── Features ── */
-    .features{max-width:1000px;margin:0 auto;padding:0 24px 72px}
-    .features-heading{font-family:var(--mono);font-size:12px;color:var(--t3);text-transform:uppercase;letter-spacing:.08em;text-align:center;margin-bottom:28px}
-    .f-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-    @media(max-width:700px){.f-grid{grid-template-columns:1fr}}
-    .f-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:20px;border-left:3px solid var(--border);transition:border-color .2s,transform .15s}
-    .f-card:hover{transform:translateY(-2px)}
-    .f-card:nth-child(1){border-left-color:var(--green)}.f-card:nth-child(2){border-left-color:var(--blue)}.f-card:nth-child(3){border-left-color:var(--red)}
-    .f-card h3{font-size:14px;font-weight:700;margin-bottom:6px}
-    .f-card p{font-size:13px;color:var(--t2);line-height:1.6}
-
     /* ── Footer ── */
     footer{border-top:1px solid var(--border);padding:28px 24px;text-align:center;font-size:12px;color:var(--t3)}
     footer a{color:var(--t2);text-decoration:none}
@@ -131,7 +108,6 @@
 <body>
   <nav><div class="nav-in">
     <a class="logo" href="/"><span>check</span>local</a>
-    <a class="nav-link" href="#features">Features</a>
     <a class="nav-link" href="https://github.com/pavanmadiraju91/checklocal#readme" target="_blank">Docs</a>
     <a class="gh" href="https://github.com/pavanmadiraju91/checklocal" target="_blank" rel="noopener">
       <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
@@ -142,13 +118,11 @@
   <section class="hero">
     <h1>You have servers running<br>you <em>forgot about.</em></h1>
     <p class="hero-sub">That port 3000 from yesterday. The Django server from last week. They're eating your RAM and hogging your ports. <strong>checklocal</strong> finds all of them in 3 seconds.</p>
-    <p class="hero-tag">checklocal handles the dirty work for you.</p>
     <div class="install">
       <div class="cmd" data-cp="curl -fsSL https://raw.githubusercontent.com/pavanmadiraju91/checklocal/main/install.sh | bash">
         <code><span class="p">$</span> curl -fsSL .../checklocal/install.sh | bash</code>
         <button class="cmd-copy">Copy</button>
       </div>
-      <p class="install-note">Auto-detects python3 / node / php / ruby. No dev tools? You don't need this yet.</p>
     </div>
   </section>
 
@@ -171,33 +145,6 @@
           <div class="card"><div class="card-t"><span class="card-port">:8080</span><div class="card-dot"></div></div><div class="card-b"><div class="card-n">Spring Boot</div><div class="tags"><span class="tag tag-p">:8080</span><span class="tag tag-f">Spring</span><span class="tag tag-m">14ms</span></div></div></div>
           <div class="card"><div class="card-t"><span class="card-port">:5173</span><div class="card-dot"></div></div><div class="card-b"><div class="card-n">Vite</div><div class="tags"><span class="tag tag-p">:5173</span><span class="tag tag-f">Vite</span><span class="tag tag-m">5ms</span></div></div></div>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="kill">
-    <h2>See a server you don't need?</h2>
-    <p class="kill-sub">Click the stop button on any card. The kill command is copied to your clipboard.</p>
-    <div class="kill-box" data-cp="lsof -ti:3000 | xargs kill -9">
-      <code>lsof -ti:3000 | xargs kill -9</code>
-      <button class="kill-copy">Copy</button>
-    </div>
-  </section>
-
-  <section class="features" id="features">
-    <p class="features-heading">What you get</p>
-    <div class="f-grid">
-      <div class="f-card">
-        <h3>Instant Discovery</h3>
-        <p>Scans well-known dev ports first, then sweeps the full range. Finds servers you forgot about — no manual lsof required.</p>
-      </div>
-      <div class="f-card">
-        <h3>Live Previews</h3>
-        <p>Each server gets a real thumbnail — a scaled iframe of the actual running page. See your app, not just a port number.</p>
-      </div>
-      <div class="f-card">
-        <h3>Zero Latency</h3>
-        <p>Pure browser-based detection using image timing. No backend, no extension, no permissions. Opens in under a second.</p>
       </div>
     </div>
   </section>
