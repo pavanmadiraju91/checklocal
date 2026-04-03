@@ -167,6 +167,7 @@
   </footer>
 
   <script>
+    const CURL = 'curl -fsSL https://raw.githubusercontent.com/pavanmadiraju91/checklocal/main/app.html -o checklocal.html';
     function cp(text, el) {
       navigator.clipboard.writeText(text).then(() => {
         const og = el.innerHTML;
@@ -174,12 +175,9 @@
         setTimeout(() => el.innerHTML = og, 1200);
       });
     }
-    document.getElementById('copy-main').addEventListener('click', e => {
-      e.stopPropagation();
-      cp('curl -fsSL https://raw.githubusercontent.com/pavanmadiraju91/checklocal/main/app.html -o checklocal.html', e.target);
-    });
+    // Whole curl box — click anywhere on it
     document.getElementById('main-cmd').addEventListener('click', () => {
-      cp('curl -fsSL https://raw.githubusercontent.com/pavanmadiraju91/checklocal/main/app.html -o checklocal.html', document.getElementById('copy-main'));
+      cp(CURL, document.getElementById('copy-main'));
     });
     document.getElementById('cp-serve').addEventListener('click', e => cp('python3 -m http.server 9999', e.target));
     document.getElementById('cp-open').addEventListener('click', e => cp('open http://localhost:9999/checklocal.html', e.target));
