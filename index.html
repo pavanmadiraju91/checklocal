@@ -7,609 +7,646 @@
   <meta name="description" content="A single HTML file that auto-discovers every HTTP server running on localhost. Live thumbnails, one-click kill commands, zero dependencies.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #faf8f5;
+      --bg: #ffffff;
+      --bg-alt: #f7f7f5;
       --surface: #ffffff;
-      --surface-2: #f2efeb;
-      --border: rgba(0,0,0,0.07);
-      --border-h: rgba(0,0,0,0.13);
-      --text: #1a1816;
-      --text-dim: #6b6560;
-      --text-muted: #a8a29e;
-      --green: #059669;
-      --green-dim: rgba(5,150,105,0.07);
-      --green-glow: rgba(5,150,105,0.15);
-      --serif: 'Instrument Serif', Georgia, serif;
-      --mono: 'IBM Plex Mono', 'Menlo', monospace;
+      --ink: #111110;
+      --ink-2: #454540;
+      --ink-3: #8b8b82;
+      --ink-4: #c4c4bc;
+      --border: #e8e8e3;
+      --green: #16a34a;
+      --green-bg: #ecfdf5;
+      --green-border: #bbf7d0;
+      --blue: #2563eb;
+      --blue-bg: #eff6ff;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --code-bg: #1a1a1f;
+      --code-text: #e4e4e7;
+      --code-green: #4ade80;
+      --code-blue: #93c5fd;
+      --code-dim: #6b7280;
+      --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'DM Mono', 'Menlo', 'Consolas', monospace;
+      --r: 12px;
+      --r-lg: 20px;
     }
 
     html { scroll-behavior: smooth; }
-
     body {
       background: var(--bg);
-      color: var(--text);
-      font-family: var(--mono);
-      font-size: 15px;
-      line-height: 1.7;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.65;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
-    }
-
-    /* ─── Grain overlay ───────────────────────── */
-    body::after {
-      content: '';
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.015;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-size: 180px;
-      z-index: 9999;
     }
 
     a { color: var(--green); text-decoration: none; }
     a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    code { font-family: var(--mono); font-size: 0.9em; }
 
-    /* ─── Layout ──────────────────────────────── */
-    .container { max-width: 800px; margin: 0 auto; padding: 0 28px; }
-    .wide { max-width: 1000px; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+    .wrap--wide { max-width: 960px; }
 
-    section { padding: 100px 0; }
-    section + section { border-top: 1px solid var(--border); }
+    /* ─────────────────────── NAV ─────────────────────── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--mono);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--ink-3); }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 14px;
+    }
+    .nav-links a { color: var(--ink-2); }
+    .nav-gh {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      background: var(--ink);
+      color: #fff !important;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      text-decoration: none !important;
+      transition: opacity 0.15s;
+    }
+    .nav-gh:hover { opacity: 0.85; }
+    .nav-gh svg { width: 16px; height: 16px; fill: #fff; }
 
-    /* ─── Hero ────────────────────────────────── */
+    /* ─────────────────────── HERO ─────────────────────── */
     .hero {
-      padding: 140px 0 100px;
+      padding: 80px 0 64px;
       text-align: center;
-      position: relative;
     }
-
-    /* Glow behind hero */
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -20%;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 600px;
-      height: 400px;
-      background: radial-gradient(ellipse, rgba(5,150,105,0.06) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .hero-badge {
+    .hero-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 16px;
-      border: 1px solid var(--border-h);
+      padding: 5px 14px 5px 10px;
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
       border-radius: 100px;
-      font-size: 12px;
-      color: var(--text-dim);
-      margin-bottom: 40px;
-      animation: fade-up 0.8s ease both;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--green);
+      margin-bottom: 28px;
     }
-    .hero-badge-dot {
+    .hero-pill-dot {
       width: 6px; height: 6px;
       border-radius: 50%;
       background: var(--green);
-      box-shadow: 0 0 8px var(--green-glow);
     }
 
     .hero h1 {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(44px, 7vw, 80px);
-      line-height: 1.05;
-      letter-spacing: -0.02em;
-      margin-bottom: 28px;
-      animation: fade-up 0.8s ease 0.1s both;
-    }
-    .hero h1 em {
-      font-style: italic;
-      color: var(--green);
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      margin-bottom: 20px;
+      color: var(--ink);
     }
 
     .hero-sub {
-      font-size: 16px;
-      color: var(--text-dim);
-      max-width: 520px;
-      margin: 0 auto 48px;
-      line-height: 1.8;
-      animation: fade-up 0.8s ease 0.2s both;
+      font-size: 18px;
+      line-height: 1.7;
+      color: var(--ink-2);
+      max-width: 540px;
+      margin: 0 auto 36px;
     }
 
-    /* ─── CTA curl box ────────────────────────── */
-    .curl-box {
-      display: inline-flex;
+    /* ─── Install block ─────────────────────────────── */
+    .install {
+      display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border-h);
-      border-radius: 12px;
-      padding: 16px 20px;
-      font-size: 13px;
-      color: var(--green);
-      text-align: left;
+      gap: 10px;
+    }
+    .install-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--code-bg);
+      border-radius: 10px;
+      padding: 14px 16px;
       max-width: 100%;
       overflow-x: auto;
-      animation: fade-up 0.8s ease 0.3s both;
-      cursor: pointer;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .curl-box:hover {
-      border-color: rgba(5,150,105,0.3);
-      box-shadow: 0 0 30px rgba(5,150,105,0.06);
+    .install-box code {
+      font-size: 13px;
+      color: var(--code-green);
+      white-space: nowrap;
     }
-    .curl-box code { white-space: nowrap; flex: 1; }
-    .curl-box .prompt { color: var(--text-muted); user-select: none; }
-    .curl-copy {
+    .install-box .prompt { color: var(--code-dim); user-select: none; }
+    .install-copy {
       flex-shrink: 0;
-      padding: 6px 14px;
-      background: var(--green-dim);
-      border: 1px solid rgba(0,255,135,0.2);
+      padding: 6px 12px;
+      background: rgba(255,255,255,0.1);
+      border: none;
       border-radius: 6px;
-      color: var(--green);
-      font-family: var(--mono);
-      font-size: 11px;
+      color: #fff;
+      font-family: var(--sans);
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
       transition: background 0.15s;
     }
-    .curl-copy:hover { background: rgba(0,255,135,0.15); }
-    .curl-hint {
-      display: block;
-      margin-top: 16px;
-      font-size: 12px;
-      color: var(--text-muted);
-      animation: fade-up 0.8s ease 0.4s both;
+    .install-copy:hover { background: rgba(255,255,255,0.18); }
+    .install-hint {
+      font-size: 13px;
+      color: var(--ink-3);
     }
 
-    /* ─── Demo visual ─────────────────────────── */
-    .demo {
-      padding: 80px 0 100px;
-      border-top: 1px solid var(--border);
+    /* ─────────────────────── DEMO ─────────────────────── */
+    .demo-section {
+      padding: 0 24px 80px;
     }
-
-    .demo-window {
-      background: var(--surface);
-      border: 1px solid var(--border-h);
-      border-radius: 16px;
+    .demo-frame {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--code-bg);
+      border-radius: var(--r-lg);
       overflow: hidden;
-      box-shadow: 0 40px 80px rgba(0,0,0,0.1), 0 0 0 1px var(--border);
-      animation: fade-up 1s ease 0.5s both;
+      box-shadow:
+        0 1px 2px rgba(0,0,0,0.06),
+        0 8px 24px rgba(0,0,0,0.08),
+        0 32px 64px rgba(0,0,0,0.06);
     }
-    .demo-titlebar {
+    .demo-bar {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 14px 18px;
-      border-bottom: 1px solid var(--border);
+      padding: 13px 16px;
+      background: #252529;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
     }
-    .demo-dot {
-      width: 10px; height: 10px;
-      border-radius: 50%;
-    }
-    .demo-dot--red { background: #ff5f57; }
-    .demo-dot--yellow { background: #febc2e; }
-    .demo-dot--green { background: #28c840; }
-    .demo-titlebar-text {
+    .demo-dot { width: 12px; height: 12px; border-radius: 50%; }
+    .demo-dot-r { background: #ff5f57; }
+    .demo-dot-y { background: #febc2e; }
+    .demo-dot-g { background: #28c840; }
+    .demo-bar-url {
       flex: 1;
       text-align: center;
+      font-family: var(--mono);
       font-size: 12px;
-      color: var(--text-muted);
+      color: rgba(255,255,255,0.35);
     }
 
-    .demo-body { padding: 28px 24px 32px; }
+    .demo-body { padding: 20px 20px 24px; }
 
-    .demo-header {
+    /* Header row inside demo */
+    .d-header {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 28px;
+      gap: 10px;
+      margin-bottom: 16px;
     }
-    .demo-logo {
+    .d-logo {
       font-family: var(--mono);
-      font-size: 18px;
-      font-weight: 600;
+      font-size: 16px;
+      font-weight: 500;
+      color: #fff;
     }
-    .demo-logo-dim { color: var(--text-muted); }
-    .demo-scan-badge {
-      padding: 4px 12px;
-      border: 1px solid rgba(0,255,135,0.2);
+    .d-logo-dim { color: rgba(255,255,255,0.3); }
+    .d-logo-cursor {
+      display: inline-block;
+      width: 2px; height: 1em;
+      background: #4ade80;
+      vertical-align: text-bottom;
+      animation: blink 1.2s step-end infinite;
+    }
+    .d-pill {
+      padding: 3px 10px;
       border-radius: 100px;
       font-size: 11px;
-      color: var(--green);
-      background: var(--green-dim);
+      font-weight: 600;
+      border: 1px solid rgba(74,222,128,0.25);
+      color: #4ade80;
+      background: rgba(74,222,128,0.08);
     }
-    .demo-status {
+    .d-status {
       margin-left: auto;
       font-size: 11px;
-      color: var(--text-dim);
+      color: rgba(255,255,255,0.35);
+      font-family: var(--mono);
     }
 
-    /* Animated scan bar */
-    .demo-progress {
+    /* Scan bar */
+    .d-scanbar {
       height: 2px;
-      background: rgba(255,255,255,0.04);
+      background: rgba(255,255,255,0.05);
       border-radius: 2px;
-      margin-bottom: 24px;
+      margin-bottom: 18px;
       overflow: hidden;
     }
-    .demo-progress-bar {
-      height: 100%;
-      width: 100%;
-      background: linear-gradient(90deg, transparent, var(--green), transparent);
+    .d-scanbar-fill {
+      height: 100%; width: 100%;
+      background: linear-gradient(90deg, transparent, #4ade80, transparent);
       background-size: 200% 100%;
-      animation: sweep 2s linear infinite;
+      animation: sweep 1.8s linear infinite;
     }
 
-    /* Fake server cards */
-    .demo-grid {
+    /* Cards grid */
+    .d-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: 10px;
     }
-    @media (max-width: 640px) { .demo-grid { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 420px) { .demo-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 540px) { .d-grid { grid-template-columns: 1fr 1fr; } }
 
-    .demo-card {
-      background: rgba(0,0,0,0.02);
-      border: 1px solid var(--border);
+    .d-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
       border-radius: 10px;
       overflow: hidden;
-      animation: card-pop 0.5s ease both;
+      opacity: 0;
+      animation: cardIn 0.4s ease forwards;
     }
-    .demo-card:nth-child(1) { animation-delay: 0.8s; }
-    .demo-card:nth-child(2) { animation-delay: 1.0s; }
-    .demo-card:nth-child(3) { animation-delay: 1.2s; }
+    .d-card:nth-child(1) { animation-delay: 0.6s; }
+    .d-card:nth-child(2) { animation-delay: 0.8s; }
+    .d-card:nth-child(3) { animation-delay: 1.0s; }
 
-    .demo-card-thumb {
-      height: 70px;
-      background: var(--surface-2);
+    .d-card-thumb {
+      height: 64px;
+      background: rgba(255,255,255,0.02);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-bottom: 1px solid var(--border);
     }
-    .demo-card-thumb::before {
+    .d-card-thumb::before {
       content: '';
-      position: absolute;
-      inset: 0;
+      position: absolute; inset: 0;
       background-image:
-        linear-gradient(rgba(0,0,0,0.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0,0,0,0.025) 1px, transparent 1px);
-      background-size: 20px 20px;
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 18px 18px;
     }
-    .demo-card-port {
+    .d-card-port {
       font-family: var(--mono);
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--text-muted);
+      font-size: 16px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.2);
       position: relative;
     }
-    .demo-card-dot {
+    .d-card-dot {
       position: absolute;
-      top: 6px;
-      right: 6px;
+      top: 6px; right: 6px;
       width: 5px; height: 5px;
       border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 6px var(--green-glow);
+      background: #4ade80;
+      box-shadow: 0 0 6px rgba(74,222,128,0.4);
     }
-    .demo-card-info { padding: 10px 12px; }
-    .demo-card-title { font-size: 11px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
-    .demo-card-badges { display: flex; gap: 4px; flex-wrap: wrap; }
-    .demo-badge {
-      padding: 2px 6px;
-      border-radius: 100px;
-      font-size: 9px;
+    .d-card-info { padding: 10px 10px 10px; }
+    .d-card-name {
+      font-size: 12px;
       font-weight: 600;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 6px;
     }
-    .demo-badge--port { background: var(--green-dim); color: var(--green); border: 1px solid rgba(0,255,135,0.15); }
-    .demo-badge--fw { background: rgba(96,165,250,0.1); color: #60a5fa; border: 1px solid rgba(96,165,250,0.15); }
-    .demo-badge--time { background: rgba(0,0,0,0.03); color: var(--text-muted); border: 1px solid var(--border); }
+    .d-card-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+    .d-tag {
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 500;
+      font-family: var(--mono);
+    }
+    .d-tag--port { background: rgba(74,222,128,0.1); color: #4ade80; }
+    .d-tag--fw   { background: rgba(96,165,250,0.1); color: #93c5fd; }
+    .d-tag--ms   { background: rgba(255,255,255,0.05); color: rgba(255,255,255,0.3); }
 
-    /* ─── How it works ────────────────────────── */
-    .steps {
-      counter-reset: step;
-      display: flex;
-      flex-direction: column;
-      gap: 64px;
+    /* ─────────────────────── FEATURES ─────────────────────── */
+    .features-section {
+      padding: 72px 0;
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
     }
 
-    .step {
-      counter-increment: step;
+    .section-eyebrow {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+    .section-heading {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+    .section-desc {
+      font-size: 17px;
+      color: var(--ink-2);
+      line-height: 1.7;
+      margin-bottom: 48px;
+      max-width: 520px;
+    }
+
+    .f-grid {
       display: grid;
-      grid-template-columns: 48px 1fr;
-      gap: 24px;
-      align-items: start;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
     }
+    @media (max-width: 600px) { .f-grid { grid-template-columns: 1fr; } }
 
-    .step-num {
-      width: 48px; height: 48px;
-      border: 1px solid var(--border-h);
-      border-radius: 12px;
+    .f-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 24px;
+      transition: box-shadow 0.2s, transform 0.15s;
+    }
+    .f-card:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.05);
+      transform: translateY(-1px);
+    }
+    .f-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: var(--serif);
-      font-size: 22px;
-      font-style: italic;
+      font-size: 18px;
+      margin-bottom: 16px;
+    }
+    .f-icon--green { background: var(--green-bg); border: 1px solid var(--green-border); }
+    .f-icon--blue  { background: var(--blue-bg); border: 1px solid #bfdbfe; }
+    .f-icon--red   { background: var(--red-bg); border: 1px solid #fecaca; }
+    .f-icon--gray  { background: var(--bg-alt); border: 1px solid var(--border); }
+
+    .f-card h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .f-card p {
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+
+    /* Kill callout */
+    .kill-callout {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 24px;
+    }
+    @media (max-width: 600px) {
+      .kill-callout { flex-direction: column; text-align: center; }
+    }
+    .kill-callout .f-icon { flex-shrink: 0; margin-bottom: 0; }
+    .kill-callout h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+    .kill-callout p { font-size: 14px; color: var(--ink-2); line-height: 1.65; }
+    .kill-cmd {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 5px 10px;
+      background: var(--code-bg);
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--code-green);
+    }
+
+    /* ─────────────────────── HOW IT WORKS ─────────────────────── */
+    .how-section { padding: 72px 0; }
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      counter-reset: step;
+    }
+    .step {
+      counter-increment: step;
+      display: flex;
+      gap: 20px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .step:last-child { border-bottom: none; }
+
+    .step-n {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: var(--bg-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
       color: var(--green);
       flex-shrink: 0;
     }
-    .step-num::after { content: counter(step); }
+    .step-n::after { content: counter(step); }
 
-    .step h3 {
-      font-family: var(--serif);
-      font-size: 26px;
-      font-weight: 400;
-      margin-bottom: 12px;
-      line-height: 1.3;
+    .step-body h3 {
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 4px;
     }
-    .step p {
-      color: var(--text-dim);
-      font-size: 14px;
-      line-height: 1.8;
-      max-width: 560px;
-    }
-
-    /* ─── Section headings ────────────────────── */
-    .section-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-    .section-heading {
-      font-family: var(--serif);
-      font-size: clamp(32px, 5vw, 48px);
-      font-weight: 400;
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-      margin-bottom: 20px;
-    }
-    .section-sub {
+    .step-body p {
       font-size: 15px;
-      color: var(--text-dim);
-      max-width: 520px;
-      line-height: 1.8;
-      margin-bottom: 56px;
-    }
-
-    /* ─── Feature grid ────────────────────────── */
-    .features {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-    @media (max-width: 600px) { .features { grid-template-columns: 1fr; } }
-
-    .feature {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 28px 24px;
-      transition: border-color 0.2s, transform 0.2s;
-    }
-    .feature:hover {
-      border-color: var(--border-h);
-      transform: translateY(-2px);
-    }
-    .feature-icon {
-      font-size: 24px;
-      margin-bottom: 16px;
-      line-height: 1;
-    }
-    .feature h4 {
-      font-family: var(--serif);
-      font-size: 19px;
-      font-weight: 400;
-      margin-bottom: 8px;
-    }
-    .feature p {
-      font-size: 13px;
-      color: var(--text-dim);
+      color: var(--ink-2);
       line-height: 1.7;
     }
 
-    /* ─── Code block ──────────────────────────── */
+    /* ─────────────────────── GET STARTED ─────────────────────── */
+    .start-section {
+      padding: 72px 0;
+      background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+    }
+
     .code-block {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
+      background: var(--code-bg);
+      border-radius: var(--r);
       padding: 24px;
+      font-family: var(--mono);
       font-size: 13px;
-      line-height: 1.8;
+      line-height: 2;
       overflow-x: auto;
-      position: relative;
+      color: var(--code-text);
     }
-    .code-block .comment { color: var(--text-muted); }
-    .code-block .cmd { color: var(--green); }
-    .code-block .flag { color: #60a5fa; }
-    .code-block .url { color: var(--text-dim); }
+    .code-block .c { color: var(--code-dim); }
+    .code-block .g { color: var(--code-green); }
+    .code-block .b { color: var(--code-blue); }
 
-    /* ─── Kill feature callout ────────────────── */
-    .kill-demo {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px 28px;
-      margin-top: 56px;
-    }
-    @media (max-width: 600px) { .kill-demo { flex-direction: column; text-align: center; } }
-
-    .kill-icon {
-      font-size: 36px;
-      flex-shrink: 0;
-      width: 64px; height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--red-dim, rgba(248,113,113,0.08));
-      border-radius: 14px;
-      border: 1px solid rgba(248,113,113,0.15);
-    }
-    .kill-text h4 {
-      font-family: var(--serif);
-      font-size: 20px;
-      font-weight: 400;
-      margin-bottom: 6px;
-    }
-    .kill-text p { font-size: 13px; color: var(--text-dim); line-height: 1.7; }
-    .kill-cmd {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 6px 12px;
-      background: rgba(248,113,113,0.06);
-      border: 1px solid rgba(248,113,113,0.15);
-      border-radius: 6px;
-      font-size: 12px;
-      color: #f87171;
-    }
-
-    /* ─── Footer ──────────────────────────────── */
-    .page-footer {
-      padding: 48px 0;
+    /* ─────────────────────── FOOTER ─────────────────────── */
+    .site-footer {
+      padding: 32px 0;
       border-top: 1px solid var(--border);
       text-align: center;
       font-size: 13px;
-      color: var(--text-muted);
+      color: var(--ink-3);
     }
-    .page-footer a { color: var(--text-dim); }
+    .site-footer a { color: var(--ink-2); }
 
-    /* ─── Animations ──────────────────────────── */
-    @keyframes fade-up {
-      from { opacity: 0; transform: translateY(20px); }
+    /* ─────────────────────── KEYFRAMES ─────────────────────── */
+    @keyframes sweep { 0% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
+    @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
       to   { opacity: 1; transform: translateY(0); }
     }
-    @keyframes card-pop {
-      from { opacity: 0; transform: scale(0.92) translateY(8px); }
-      to   { opacity: 1; transform: scale(1) translateY(0); }
-    }
-    @keyframes sweep {
-      0%   { background-position: 150% 0; }
-      100% { background-position: -50% 0; }
-    }
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50%      { opacity: 0; }
-    }
 
-    /* Scroll-triggered fade-in */
     .reveal {
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.7s ease, transform 0.7s ease;
+      transform: translateY(16px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
     }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .reveal.vis { opacity: 1; transform: translateY(0); }
 
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
-      .demo-card { animation: none; }
-      .hero h1, .hero-badge, .hero-sub, .curl-box, .curl-hint { animation: none; }
-      .demo-progress-bar { animation: none; }
-      .demo-window { animation: none; }
+      .d-card { animation: none; opacity: 1; }
+      .d-scanbar-fill { animation: none; }
+      .d-logo-cursor { animation: none; }
+    }
+
+    @media (max-width: 600px) {
+      .hero { padding: 56px 0 48px; }
+      .nav-links a:not(.nav-gh) { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ─── Hero ──────────────────────────────────────── -->
+  <!-- NAV -->
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-logo" href="/"><span>check</span>local</a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="https://github.com/pavanmadiraju91/checklocal" class="nav-gh" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
   <section class="hero">
-    <div class="container">
-      <div class="hero-badge">
-        <span class="hero-badge-dot"></span>
-        zero dependencies &middot; single HTML file &middot; runs anywhere
+    <div class="wrap">
+      <div class="hero-pill">
+        <span class="hero-pill-dot"></span>
+        One HTML file. No install. No dependencies.
       </div>
 
-      <h1>See <em>every</em> server<br>on your machine</h1>
+      <h1>You have servers running<br>you forgot about.</h1>
 
       <p class="hero-sub">
-        Open one page. Instantly discover every local server running on your machine.
-        Live previews, framework detection, and one-click kill commands.
+        That port 3000 from yesterday's React session. The Django server you started last week.
+        The Jupyter notebook from who-knows-when. They're all still running, eating your
+        RAM and hogging your ports. <strong>checklocal</strong> finds all of them in 3 seconds.
       </p>
 
-      <div class="curl-box" id="curl-box" role="button" tabindex="0" aria-label="Copy install command">
-        <code><span class="prompt">$</span> curl -fsSL https://raw.githubusercontent.com/pavanmadiraju91/checklocal/main/app.html -o checklocal.html</code>
-        <button class="curl-copy" id="curl-copy">Copy</button>
+      <div class="install">
+        <div class="install-box">
+          <code><span class="prompt">$ </span>curl -fsSL https://raw.githubusercontent.com/pavanmadiraju91/checklocal/main/app.html -o checklocal.html</code>
+          <button class="install-copy" id="copy-btn">Copy</button>
+        </div>
+        <p class="install-hint">then run <code>python3 -m http.server 9999</code> and open <code>localhost:9999/checklocal.html</code></p>
       </div>
-      <span class="curl-hint">then: <code>python3 -m http.server 9999</code> and open <code>localhost:9999/checklocal.html</code></span>
     </div>
   </section>
 
-  <!-- ─── Demo ──────────────────────────────────────── -->
-  <section class="demo">
-    <div class="container wide">
-      <div class="demo-window">
-        <div class="demo-titlebar">
-          <span class="demo-dot demo-dot--red"></span>
-          <span class="demo-dot demo-dot--yellow"></span>
-          <span class="demo-dot demo-dot--green"></span>
-          <span class="demo-titlebar-text">localhost:9999</span>
-          <span style="width:38px;"></span>
+  <!-- DEMO -->
+  <section class="demo-section">
+    <p style="text-align:center; font-size:14px; color:var(--ink-3); margin-bottom:20px; font-weight:500;">
+      Open it up and you see exactly what's running. No guessing, no <code>lsof</code>, no grepping.</p>
+    <div class="demo-frame">
+      <div class="demo-bar">
+        <span class="demo-dot demo-dot-r"></span>
+        <span class="demo-dot demo-dot-y"></span>
+        <span class="demo-dot demo-dot-g"></span>
+        <span class="demo-bar-url">localhost:9999/checklocal.html</span>
+        <span style="width:36px"></span>
+      </div>
+      <div class="demo-body">
+        <div class="d-header">
+          <span class="d-logo"><span class="d-logo-dim">check</span>local<span class="d-logo-cursor"></span></span>
+          <span class="d-pill">Scanning</span>
+          <span class="d-status">Found 3 servers</span>
         </div>
-        <div class="demo-body">
-          <div class="demo-header">
-            <span class="demo-logo"><span class="demo-logo-dim">check</span>local<span style="display:inline-block;width:2px;height:1em;background:var(--green);vertical-align:text-bottom;margin-left:1px;animation:blink 1.2s step-end infinite;"></span></span>
-            <span class="demo-scan-badge">&#x27F3; Scanning</span>
-            <span class="demo-status">&#x2713; Found 3 servers</span>
+        <div class="d-scanbar"><div class="d-scanbar-fill"></div></div>
+        <div class="d-grid">
+          <div class="d-card">
+            <div class="d-card-thumb"><span class="d-card-port">:3000</span><div class="d-card-dot"></div></div>
+            <div class="d-card-info">
+              <div class="d-card-name">React / Next.js</div>
+              <div class="d-card-tags">
+                <span class="d-tag d-tag--port">:3000</span>
+                <span class="d-tag d-tag--fw">Next.js</span>
+                <span class="d-tag d-tag--ms">8ms</span>
+              </div>
+            </div>
           </div>
-          <div class="demo-progress"><div class="demo-progress-bar"></div></div>
-          <div class="demo-grid">
-            <div class="demo-card">
-              <div class="demo-card-thumb">
-                <span class="demo-card-port">:3000</span>
-                <div class="demo-card-dot"></div>
-              </div>
-              <div class="demo-card-info">
-                <div class="demo-card-title">React / Next.js</div>
-                <div class="demo-card-badges">
-                  <span class="demo-badge demo-badge--port">:3000</span>
-                  <span class="demo-badge demo-badge--fw">Next.js</span>
-                  <span class="demo-badge demo-badge--time">8ms</span>
-                </div>
+          <div class="d-card">
+            <div class="d-card-thumb"><span class="d-card-port">:8080</span><div class="d-card-dot"></div></div>
+            <div class="d-card-info">
+              <div class="d-card-name">Spring Boot / Vue</div>
+              <div class="d-card-tags">
+                <span class="d-tag d-tag--port">:8080</span>
+                <span class="d-tag d-tag--fw">Spring</span>
+                <span class="d-tag d-tag--ms">14ms</span>
               </div>
             </div>
-            <div class="demo-card">
-              <div class="demo-card-thumb">
-                <span class="demo-card-port">:8080</span>
-                <div class="demo-card-dot"></div>
-              </div>
-              <div class="demo-card-info">
-                <div class="demo-card-title">Spring Boot / Vue</div>
-                <div class="demo-card-badges">
-                  <span class="demo-badge demo-badge--port">:8080</span>
-                  <span class="demo-badge demo-badge--fw">Spring</span>
-                  <span class="demo-badge demo-badge--time">14ms</span>
-                </div>
-              </div>
-            </div>
-            <div class="demo-card">
-              <div class="demo-card-thumb">
-                <span class="demo-card-port">:5173</span>
-                <div class="demo-card-dot"></div>
-              </div>
-              <div class="demo-card-info">
-                <div class="demo-card-title">Vite</div>
-                <div class="demo-card-badges">
-                  <span class="demo-badge demo-badge--port">:5173</span>
-                  <span class="demo-badge demo-badge--fw">Vite</span>
-                  <span class="demo-badge demo-badge--time">5ms</span>
-                </div>
+          </div>
+          <div class="d-card">
+            <div class="d-card-thumb"><span class="d-card-port">:5173</span><div class="d-card-dot"></div></div>
+            <div class="d-card-info">
+              <div class="d-card-name">Vite</div>
+              <div class="d-card-tags">
+                <span class="d-tag d-tag--port">:5173</span>
+                <span class="d-tag d-tag--fw">Vite</span>
+                <span class="d-tag d-tag--ms">5ms</span>
               </div>
             </div>
           </div>
@@ -618,161 +655,139 @@
     </div>
   </section>
 
-  <!-- ─── How it works ──────────────────────────────── -->
-  <section>
-    <div class="container">
+  <!-- FEATURES -->
+  <section class="features-section" id="features">
+    <div class="wrap wrap--wide">
       <div class="reveal">
-        <p class="section-label">// how it works</p>
-        <h2 class="section-heading">Embarrassingly simple</h2>
-        <p class="section-sub">
-          Like checking every door on a hallway to see which rooms have the lights on.
-          No install, no backend, no dependencies.
+        <p class="section-eyebrow">The problem</p>
+        <h2 class="section-heading">You manage servers by memory.<br>That doesn't scale.</h2>
+        <p class="section-desc">
+          You <code>ctrl+c</code> one terminal, forget another, start a new project on a port that's
+          already taken, get cryptic EADDRINUSE errors, and spend 5 minutes running
+          <code>lsof -i :3000</code> to figure out what's going on. Every. Single. Time.
+        </p>
+      </div>
+
+      <div class="f-grid">
+        <div class="f-card reveal">
+          <div class="f-icon f-icon--green">&#x1F50D;</div>
+          <h3>Finds servers you forgot</h3>
+          <p>Scans well-known dev ports first for instant results, then sweeps a full configurable range. If something is listening on localhost, checklocal finds it.</p>
+        </div>
+        <div class="f-card reveal">
+          <div class="f-icon f-icon--blue">&#x1F5BC;</div>
+          <h3>Shows you what's inside</h3>
+          <p>Each server gets a live thumbnail — a scaled-down iframe of the actual running page. You see your React app, your Django admin, your Jupyter notebook. Not just a port number.</p>
+        </div>
+        <div class="f-card reveal">
+          <div class="f-icon f-icon--gray">&#x1F3F7;</div>
+          <h3>Knows your stack</h3>
+          <p>Port 3000? Probably React. Port 8000? Django or FastAPI. Port 5173? Vite. Recognizes 20+ frameworks by their default ports and extracts real page titles when it can.</p>
+        </div>
+        <div class="f-card reveal">
+          <div class="f-icon f-icon--gray">&#x2699;</div>
+          <h3>Your rules, not ours</h3>
+          <p>Change the scan range, batch size, or port labels right from the UI. Drop a config.json next to the file for team-wide defaults. Everything persists in localStorage.</p>
+        </div>
+        <div class="kill-callout reveal">
+          <div class="f-icon f-icon--red">&#x25A0;</div>
+          <div>
+            <h3>Kill a server in two seconds</h3>
+            <p>See a server you don't need? Click the stop button. The right kill command for your OS is copied to your clipboard — paste it in your terminal and it's gone.</p>
+            <code class="kill-cmd">lsof -ti:3000 | xargs kill -9</code>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="how-section" id="how">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="section-eyebrow">How it works</p>
+        <h2 class="section-heading">No magic. Just timing.</h2>
+        <p class="section-desc">
+          Imagine knocking on every door in a hotel hallway. Occupied rooms answer
+          quickly. Empty rooms... silence. checklocal does the same thing with your
+          ports — and it takes about 3 seconds.
         </p>
       </div>
 
       <div class="steps">
         <div class="step reveal">
-          <div class="step-num"></div>
-          <div>
-            <h3>Download one file</h3>
-            <p>
-              It's a single HTML file. Curl it, save it, drag it into a folder.
-              That's your entire install. No npm, no pip, no brew.
-            </p>
+          <div class="step-n"></div>
+          <div class="step-body">
+            <h3>You download one HTML file</h3>
+            <p>That's the entire install. No npm. No pip. No Docker. One curl command and you have it. It's 40KB.</p>
           </div>
         </div>
-
         <div class="step reveal">
-          <div class="step-num"></div>
-          <div>
-            <h3>Serve it locally</h3>
-            <p>
-              Any static file server works. <code>python3 -m http.server</code>, <code>npx serve</code>,
-              <code>php -S localhost:9999</code> — whatever you have. It must be HTTP, not opened as a file,
-              because browsers block localhost probes from <code>file://</code> pages.
-            </p>
+          <div class="step-n"></div>
+          <div class="step-body">
+            <h3>You serve it with any HTTP server</h3>
+            <p><code>python3 -m http.server</code>, <code>npx serve</code>, PHP, anything. Browsers block localhost probes from file:// pages, so it needs to be served over HTTP. That's the only requirement.</p>
           </div>
         </div>
-
         <div class="step reveal">
-          <div class="step-num"></div>
-          <div>
-            <h3>It finds everything</h3>
-            <p>
-              The page fires tiny image requests to every port in a configurable range.
-              Open ports respond in under 30ms. Closed ports stall for 200ms+.
-              That timing difference is the entire detection mechanism — no magic, just physics.
-            </p>
+          <div class="step-n"></div>
+          <div class="step-body">
+            <h3>It knocks on every port</h3>
+            <p>The page sends a tiny image request to each port. On loopback, an open HTTP port responds in under 30 milliseconds. A closed port takes 200ms+ to fail. That timing difference — that's the entire trick. No special APIs, no permissions, just the speed of light on a wire.</p>
           </div>
         </div>
-
         <div class="step reveal">
-          <div class="step-num"></div>
-          <div>
-            <h3>Live previews appear</h3>
-            <p>
-              Each discovered server gets a scaled-down iframe showing the actual live page.
-              You see what's running — not just a port number, but the real thing.
-              Click any card to open it in a new tab.
-            </p>
+          <div class="step-n"></div>
+          <div class="step-body">
+            <h3>You see everything at a glance</h3>
+            <p>Each server appears as a card with a live miniature preview. You see your actual app rendered inside a tiny iframe. Click it to open, click the stop button to copy a kill command. Done.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ─── Features ──────────────────────────────────── -->
-  <section>
-    <div class="container wide">
+  <!-- GET STARTED -->
+  <section class="start-section">
+    <div class="wrap">
       <div class="reveal">
-        <p class="section-label">// what you get</p>
-        <h2 class="section-heading">Built for developers<br>who run too many things</h2>
-        <p class="section-sub">
-          You know the feeling. Six terminals, four servers, and "what's on port 8080 again?"
-        </p>
-      </div>
-
-      <div class="features">
-        <div class="feature reveal">
-          <div class="feature-icon">&#x1F50D;</div>
-          <h4>Auto-discovery</h4>
-          <p>Scans known dev ports first for instant results, then sweeps the full range. No hardcoded lists — it finds what's actually running.</p>
-        </div>
-        <div class="feature reveal">
-          <div class="feature-icon">&#x1F5BC;</div>
-          <h4>Live thumbnails</h4>
-          <p>Scaled iframes render the actual page content as a miniature preview. You see your app, not just a port number.</p>
-        </div>
-        <div class="feature reveal">
-          <div class="feature-icon">&#x1F3F7;</div>
-          <h4>Framework detection</h4>
-          <p>Recognizes React, Vite, Angular, Django, Spring Boot, Jupyter, and 20+ others by their default ports. Extracts page titles when CORS allows.</p>
-        </div>
-        <div class="feature reveal">
-          <div class="feature-icon">&#x2699;</div>
-          <h4>Fully configurable</h4>
-          <p>Adjust scan range, batch size, and port labels from the UI or a <code>config.json</code> file. Settings persist in localStorage.</p>
-        </div>
-      </div>
-
-      <div class="kill-demo reveal">
-        <div class="kill-icon">&#x25A0;</div>
-        <div class="kill-text">
-          <h4>One-click kill commands</h4>
-          <p>Click the stop button on any card. The right command for your OS is copied to your clipboard — just paste it in your terminal.</p>
-          <code class="kill-cmd">lsof -ti:3000 | xargs kill -9</code>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ─── Quick start ─────────────────────────────────── -->
-  <section>
-    <div class="container">
-      <div class="reveal">
-        <p class="section-label">// get started</p>
-        <h2 class="section-heading">Three lines. That's it.</h2>
+        <p class="section-eyebrow">Get started</p>
+        <h2 class="section-heading">Three lines. You'll never run<br><code style="letter-spacing:-0.02em">lsof</code> again.</h2>
       </div>
 
       <div class="code-block reveal">
-        <span class="comment"># Download</span><br>
-        <span class="cmd">curl</span> <span class="flag">-O</span> <span class="url">https://raw.githubusercontent.com/pavanmadiraju91/checklocal/main/app.html</span><br>
+        <span class="c"># Download</span><br>
+        <span class="g">curl</span> <span class="b">-O</span> https://raw.githubusercontent.com/pavanmadiraju91/checklocal/main/app.html<br>
         <br>
-        <span class="comment"># Serve</span><br>
-        <span class="cmd">python3</span> <span class="flag">-m</span> http.server <span class="url">9999</span><br>
+        <span class="c"># Serve</span><br>
+        <span class="g">python3</span> <span class="b">-m</span> http.server 9999<br>
         <br>
-        <span class="comment"># Open</span><br>
-        <span class="cmd">open</span> <span class="url">http://localhost:9999/checklocal.html</span>
+        <span class="c"># Open</span><br>
+        <span class="g">open</span> http://localhost:9999/app.html
       </div>
     </div>
   </section>
 
-  <!-- ─── Footer ──────────────────────────────────────── -->
-  <footer class="page-footer">
-    <div class="container">
+  <footer class="site-footer">
+    <div class="wrap">
       <a href="https://github.com/pavanmadiraju91/checklocal">github.com/pavanmadiraju91/checklocal</a>
-      <span style="margin: 0 12px; color: var(--text-muted);">&middot;</span>
-      MIT License
+      &nbsp;&middot;&nbsp; MIT License
     </div>
   </footer>
 
   <script>
-    // Copy curl command
-    const curlCmd = 'curl -fsSL https://raw.githubusercontent.com/pavanmadiraju91/checklocal/main/app.html -o checklocal.html';
-    document.getElementById('curl-copy').addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(curlCmd);
-        const btn = document.getElementById('curl-copy');
-        btn.textContent = 'Copied!';
-        setTimeout(() => btn.textContent = 'Copy', 2000);
-      } catch {}
+    document.getElementById('copy-btn').addEventListener('click', async () => {
+      const cmd = 'curl -fsSL https://raw.githubusercontent.com/pavanmadiraju91/checklocal/main/app.html -o checklocal.html';
+      try { await navigator.clipboard.writeText(cmd); } catch {}
+      const b = document.getElementById('copy-btn');
+      b.textContent = 'Copied!';
+      setTimeout(() => b.textContent = 'Copy', 2000);
     });
 
-    // Scroll reveal
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
-    }, { threshold: 0.15 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
   </script>
 </body>
 </html>
