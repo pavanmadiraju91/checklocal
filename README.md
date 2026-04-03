@@ -9,17 +9,22 @@ A single HTML file that auto-discovers all HTTP servers on localhost, shows live
 ## Quick Start
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/pavanmadiraju91/checklocal/main/app.html -o checklocal.html && python3 -m http.server 9999 -b 127.0.0.1 &>/dev/null & open http://localhost:9999/checklocal.html
+curl -fsSL https://raw.githubusercontent.com/pavanmadiraju91/checklocal/main/install.sh | bash
 ```
 
-Or step by step:
+This downloads one HTML file, detects what's on your system (python3, node, php, or ruby), starts a local server, and opens your browser. That's it.
+
+### Manual install
 
 ```bash
 # Download
 curl -O https://raw.githubusercontent.com/pavanmadiraju91/checklocal/main/app.html
 
-# Serve (must be HTTP, not file://)
+# Serve (pick whichever you have)
 python3 -m http.server 9999
+# or: npx serve . -l 9999
+# or: php -S localhost:9999
+# or: ruby -run -e httpd . -p 9999
 
 # Open
 open http://localhost:9999/app.html
