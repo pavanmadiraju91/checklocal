@@ -9,20 +9,20 @@ A single HTML file that auto-discovers all HTTP servers on localhost, shows live
 ## Quick Start
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/pavanmadiraju91/checklocal/main/index.html -o checklocal.html && python3 -m http.server 9999 -b 127.0.0.1 &>/dev/null & open http://localhost:9999/checklocal.html
+curl -fsSL https://raw.githubusercontent.com/pavanmadiraju91/checklocal/main/app.html -o checklocal.html && python3 -m http.server 9999 -b 127.0.0.1 &>/dev/null & open http://localhost:9999/checklocal.html
 ```
 
 Or step by step:
 
 ```bash
 # Download
-curl -O https://raw.githubusercontent.com/pavanmadiraju91/checklocal/main/index.html
+curl -O https://raw.githubusercontent.com/pavanmadiraju91/checklocal/main/app.html
 
 # Serve (must be HTTP, not file://)
 python3 -m http.server 9999
 
 # Open
-open http://localhost:9999/index.html
+open http://localhost:9999/app.html
 ```
 
 ## How It Works

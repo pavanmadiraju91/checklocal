@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>checklocal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f; --bg-surface: #111116;
+      --bg-card: rgba(255,255,255,0.03); --bg-card-h: rgba(255,255,255,0.055);
+      --border: rgba(255,255,255,0.07); --border-h: rgba(255,255,255,0.14);
+      --text-1: #e4e4e7; --text-2: #71717a; --text-3: #3f3f46;
+      --green: #00ff87; --green-dim: rgba(0,255,135,0.12); --green-glow: rgba(0,255,135,0.28);
+      --blue: #60a5fa; --blue-dim: rgba(96,165,250,0.12);
+      --amber: #fbbf24; --amber-dim: rgba(251,191,36,0.12);
+      --red: #f87171; --red-dim: rgba(248,113,113,0.12);
+      --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --r-sm: 8px; --r-md: 12px; --r-lg: 16px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html { height: 100%; }
+    body {
+      min-height: 100%; background: var(--bg); color: var(--text-1);
+      font-family: var(--sans); font-size: 14px; line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(99,102,241,0.10) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 30% at 80% 100%, rgba(0,255,135,0.03) 0%, transparent 50%);
+    }
+
+    #app { max-width: 1280px; margin: 0 auto; padding: 0 24px 80px; }
+
+    /* ─── Header ───────────────────────────────── */
+    header { padding: 56px 0 36px; }
+    .logo {
+      font-family: var(--mono); font-size: clamp(28px, 4vw, 42px);
+      font-weight: 700; letter-spacing: -0.02em; line-height: 1; margin-bottom: 8px;
+    }
+    .logo-dim { color: var(--text-3); }
+    .logo-bright { color: var(--text-1); }
+    .logo-cursor {
+      display: inline-block; width: 3px; height: 1em; background: var(--green);
+      margin-left: 2px; vertical-align: text-bottom; animation: blink 1.2s step-end infinite;
+    }
+    .tagline { font-size: 13px; color: var(--text-2); font-family: var(--mono); margin-bottom: 24px; }
+    .header-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    /* ─── Buttons ──────────────────────────────── */
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 9px 20px; background: transparent; border-radius: 100px;
+      font-family: var(--mono); font-size: 12px; font-weight: 700; cursor: pointer;
+      transition: background 0.15s, box-shadow 0.15s, transform 0.1s, opacity 0.15s;
+    }
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: default; }
+    .btn:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+    .btn--primary { border: 1px solid var(--green); color: var(--green); }
+    .btn--primary:hover:not(:disabled) { background: var(--green-dim); box-shadow: 0 0 20px var(--green-glow); }
+    .btn--ghost { border: 1px solid var(--border); color: var(--text-2); }
+    .btn--ghost:hover:not(:disabled) { border-color: var(--border-h); color: var(--text-1); background: rgba(255,255,255,0.04); }
+    .btn--danger { border: 1px solid rgba(248,113,113,0.3); color: var(--red); }
+    .btn--danger:hover:not(:disabled) { background: var(--red-dim); }
+    .scan-icon { display: inline-block; font-size: 15px; }
+    #scan-btn.scanning .scan-icon { animation: spin 1s linear infinite; }
+    #status-text { font-family: var(--mono); font-size: 12px; color: var(--text-2); }
+
+    /* ─── Progress ─────────────────────────────── */
+    .scan-progress {
+      height: 2px; background: rgba(255,255,255,0.04); border-radius: 100px;
+      overflow: hidden; margin-bottom: 36px; opacity: 0; transition: opacity 0.3s;
+      position: relative;
+    }
+    .scan-progress.active { opacity: 1; }
+    .scan-progress-bar {
+      height: 100%; width: 100%;
+      background: linear-gradient(90deg, transparent 0%, var(--green) 40%, rgba(0,255,135,0.6) 60%, transparent 100%);
+      background-size: 200% 100%; animation: scan-sweep 1.4s linear infinite;
+    }
+    .scan-progress-fill {
+      position: absolute; top: 0; left: 0; height: 100%;
+      background: rgba(0,255,135,0.25); transition: width 0.3s;
+    }
+
+    /* ─── Grid ─────────────────────────────────── */
+    #server-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px;
+    }
+
+    /* ─── Card ─────────────────────────────────── */
+    .server-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--r-lg); overflow: hidden; cursor: pointer;
+      transition: background 0.2s, border-color 0.2s, transform 0.2s var(--ease), box-shadow 0.2s;
+      animation: card-enter 0.45s var(--ease) backwards;
+    }
+    .server-card:hover {
+      background: var(--bg-card-h); border-color: var(--border-h);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.04);
+    }
+    .server-card:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+    .server-card.is-self { border-color: rgba(0,255,135,0.2); }
+    .server-card.is-self:hover { border-color: rgba(0,255,135,0.35); }
+
+    /* ─── Thumbnail ────────────────────────────── */
+    .card-thumbnail {
+      position: relative; width: 100%; height: 200px;
+      overflow: hidden; background: #0d0d12; border-bottom: 1px solid var(--border);
+    }
+    .card-thumbnail iframe {
+      width: 1280px; height: 800px; transform: scale(0.25);
+      transform-origin: 0 0; pointer-events: none; border: none;
+    }
+    .card-thumbnail::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 60%, rgba(10,10,15,0.55) 100%);
+      pointer-events: none; z-index: 1;
+    }
+    .thumb-fallback {
+      display: none; position: relative; flex-direction: column;
+      align-items: center; justify-content: center; height: 100%; gap: 8px;
+    }
+    .thumb-fallback::before {
+      content: ''; position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.018) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .thumb-fallback-port {
+      font-family: var(--mono); font-size: 32px; font-weight: 700;
+      color: var(--text-3); letter-spacing: -0.02em; position: relative;
+    }
+    .thumb-fallback-label {
+      font-size: 11px; color: var(--text-3); font-family: var(--mono);
+      text-transform: uppercase; letter-spacing: 0.08em; position: relative;
+    }
+    .online-dot {
+      position: absolute; top: 12px; right: 12px; width: 7px; height: 7px;
+      border-radius: 50%; background: var(--green);
+      box-shadow: 0 0 10px var(--green-glow), 0 0 4px var(--green);
+      animation: pulse-green 2.5s ease-in-out infinite; z-index: 2;
+    }
+
+    /* ─── Card Info ─────────────────────────────── */
+    .card-info { padding: 14px 16px 16px; }
+    .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; min-width: 0; }
+    .card-favicon { width: 16px; height: 16px; border-radius: 3px; flex-shrink: 0; object-fit: contain; }
+    .card-title {
+      flex: 1; font-size: 13px; font-weight: 500; color: var(--text-1);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+    }
+    .card-action {
+      flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: var(--r-sm);
+      color: var(--text-2); text-decoration: none; font-size: 15px;
+      transition: color 0.15s, background 0.15s; border: none; background: none; cursor: pointer;
+    }
+    .card-action:hover { color: var(--text-1); background: rgba(255,255,255,0.07); }
+    .card-kill:hover { color: var(--red); background: var(--red-dim); }
+
+    /* ─── Toast ─────────────────────────────────── */
+    #toast-container {
+      position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+      display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      background: var(--bg-surface); border: 1px solid var(--border-h);
+      border-radius: var(--r-md); padding: 12px 16px;
+      font-family: var(--mono); font-size: 12px; color: var(--text-1);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+      animation: toast-in 0.3s var(--ease), toast-out 0.3s var(--ease) 3.7s forwards;
+      max-width: 380px; display: flex; align-items: flex-start; gap: 10px;
+    }
+    .toast-icon { font-size: 14px; flex-shrink: 0; line-height: 1.4; }
+    .toast-body { flex: 1; }
+    .toast-title { font-weight: 700; margin-bottom: 2px; }
+    .toast-msg { color: var(--text-2); font-size: 11px; line-height: 1.5; }
+    .toast-cmd {
+      display: block; margin-top: 6px; padding: 6px 8px;
+      background: rgba(255,255,255,0.05); border-radius: 4px;
+      font-size: 11px; color: var(--green); word-break: break-all;
+    }
+    @keyframes toast-in { from { opacity: 0; transform: translateY(12px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes toast-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-8px); } }
+
+    /* ─── Badges ────────────────────────────────── */
+    .card-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge {
+      display: inline-flex; align-items: center; padding: 3px 8px;
+      border-radius: 100px; font-size: 11px; font-weight: 500;
+      font-family: var(--mono); letter-spacing: 0.01em; white-space: nowrap;
+    }
+    .badge--port { background: var(--green-dim); color: var(--green); border: 1px solid rgba(0,255,135,0.2); }
+    .badge--framework { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(96,165,250,0.2); font-family: var(--sans); letter-spacing: 0; }
+    .badge--time { background: rgba(255,255,255,0.04); color: var(--text-2); border: 1px solid var(--border); }
+    .badge--https { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(251,191,36,0.2); }
+    .badge--api { background: rgba(168,85,247,0.12); color: #c084fc; border: 1px solid rgba(168,85,247,0.2); }
+    .badge--self { background: var(--green-dim); color: var(--green); border: 1px solid rgba(0,255,135,0.2); font-family: var(--sans); letter-spacing: 0; }
+
+    /* ─── Empty State ──────────────────────────── */
+    #empty-state {
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px; padding: 80px 24px; text-align: center;
+    }
+    .empty-icon { font-size: 48px; opacity: 0.15; line-height: 1; margin-bottom: 8px; }
+    .empty-title { font-size: 16px; font-weight: 500; color: var(--text-2); }
+    .empty-hint { font-size: 13px; color: var(--text-3); font-family: var(--mono); }
+
+    /* ─── Settings ─────────────────────────────── */
+    #settings-panel {
+      display: none; background: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--r-lg); padding: 24px; margin-bottom: 28px;
+      animation: card-enter 0.3s var(--ease);
+    }
+    #settings-panel.open { display: block; }
+    .settings-title {
+      font-family: var(--mono); font-size: 13px; font-weight: 700;
+      color: var(--text-1); margin-bottom: 20px; display: flex; align-items: center; gap: 8px;
+    }
+    .settings-title::before { content: '//'; color: var(--text-3); }
+    .settings-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    @media (max-width: 700px) { .settings-cols { grid-template-columns: 1fr; } }
+    .settings-section-label {
+      font-family: var(--mono); font-size: 11px; color: var(--text-3);
+      text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px;
+    }
+    .text-input {
+      flex: 1; padding: 8px 12px; background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border); border-radius: var(--r-sm);
+      color: var(--text-1); font-family: var(--mono); font-size: 13px;
+      outline: none; transition: border-color 0.15s;
+    }
+    .text-input:focus { border-color: rgba(0,255,135,0.4); }
+    .text-input::placeholder { color: var(--text-3); }
+    .range-row { display: flex; gap: 8px; align-items: center; margin-bottom: 16px; }
+    .range-row label { font-family: var(--mono); font-size: 12px; color: var(--text-2); white-space: nowrap; }
+    .range-row .text-input { max-width: 100px; }
+
+    #hints-list {
+      display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px;
+      max-height: 260px; overflow-y: auto;
+    }
+    #hints-list::-webkit-scrollbar { width: 4px; }
+    #hints-list::-webkit-scrollbar-track { background: transparent; }
+    #hints-list::-webkit-scrollbar-thumb { background: var(--border-h); border-radius: 2px; }
+    .hint-row { display: flex; align-items: center; gap: 8px; }
+    .hint-port-label { font-family: var(--mono); font-size: 12px; color: var(--green); width: 54px; flex-shrink: 0; }
+    .hint-name {
+      flex: 1; font-size: 12px; color: var(--text-2); padding: 4px 8px;
+      background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+      border-radius: var(--r-sm); font-family: var(--sans); outline: none;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .hint-name:focus { border-color: rgba(96,165,250,0.4); color: var(--text-1); }
+    .hint-remove {
+      background: none; border: none; color: var(--text-3); cursor: pointer;
+      font-size: 14px; padding: 2px; opacity: 0.5; transition: opacity 0.15s;
+    }
+    .hint-remove:hover { opacity: 1; color: var(--red); }
+    .add-hint-row { display: flex; gap: 6px; align-items: center; }
+    .add-hint-row .text-input { min-width: 0; }
+    .settings-footer {
+      margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .settings-footer-note { font-size: 12px; color: var(--text-3); font-family: var(--mono); }
+
+    /* ─── Footer ────────────────────────────────── */
+    footer {
+      margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--border);
+      text-align: center; color: var(--text-3); font-size: 12px; font-family: var(--mono);
+    }
+    kbd {
+      display: inline-block; padding: 1px 6px; background: rgba(255,255,255,0.06);
+      border: 1px solid var(--border-h); border-radius: 4px;
+      font-family: var(--mono); font-size: 11px; color: var(--text-2);
+    }
+
+    /* ─── Keyframes ─────────────────────────────── */
+    @keyframes scan-sweep { 0% { background-position: 150% 0; } 100% { background-position: -50% 0; } }
+    @keyframes card-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse-green {
+      0%, 100% { box-shadow: 0 0 8px var(--green-glow), 0 0 3px var(--green); opacity: 1; }
+      50% { box-shadow: 0 0 18px var(--green-glow), 0 0 6px var(--green); opacity: 0.7; }
+    }
+    @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    @media (max-width: 600px) {
+      header { padding: 36px 0 28px; }
+      .card-thumbnail { height: 160px; }
+      .card-thumbnail iframe { width: 960px; height: 600px; transform: scale(0.25); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .server-card, #settings-panel { animation: none; }
+      .scan-icon { animation: none !important; }
+      .online-dot { animation: none; }
+      .logo-cursor { animation: none; }
+      .scan-progress-bar { animation-duration: 3s; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1 class="logo">
+        <span class="logo-dim">check</span><span class="logo-bright">local</span><span class="logo-cursor"></span>
+      </h1>
+      <p class="tagline">// auto-discover every server on localhost</p>
+      <div class="header-row">
+        <button id="scan-btn" class="btn btn--primary" type="button" aria-label="Scan for local servers">
+          <span class="scan-icon">⟳</span> Scan
+        </button>
+        <button id="settings-btn" class="btn btn--ghost" type="button" aria-expanded="false" aria-controls="settings-panel">
+          ⚙ Configure
+        </button>
+        <span id="status-text" aria-live="polite" aria-atomic="true"></span>
+      </div>
+    </header>
+
+    <div id="scan-progress" class="scan-progress" aria-hidden="true">
+      <div class="scan-progress-fill"></div>
+      <div class="scan-progress-bar"></div>
+    </div>
+
+    <div id="settings-panel" role="region" aria-label="Scanner configuration">
+      <div class="settings-title">Scanner Configuration</div>
+      <div class="settings-cols">
+        <div>
+          <p class="settings-section-label">Scan range</p>
+          <div class="range-row">
+            <label>From</label>
+            <input id="range-start" class="text-input" type="number" min="1" max="65535" aria-label="Start port" />
+            <label>to</label>
+            <input id="range-end" class="text-input" type="number" min="1" max="65535" aria-label="End port" />
+          </div>
+          <div class="range-row">
+            <label>Batch size</label>
+            <input id="batch-size" class="text-input" type="number" min="5" max="200" aria-label="Batch size" style="max-width:80px;" />
+          </div>
+          <p style="font-size:11px; color:var(--text-3); font-family:var(--mono); margin-top:4px;">
+            Well-known dev ports are scanned first, then the full range.
+          </p>
+        </div>
+        <div>
+          <p class="settings-section-label">Port labels</p>
+          <div id="hints-list" aria-label="Port label list"></div>
+          <div class="add-hint-row">
+            <input id="add-hint-port" class="text-input" type="number" min="1" max="65535" placeholder="Port" aria-label="Port for new hint" style="max-width:80px;" />
+            <input id="add-hint-name" class="text-input" type="text" placeholder="Label…" aria-label="Label for new hint" />
+            <button id="add-hint-btn" class="btn btn--ghost" type="button" style="padding:8px 14px; border-radius:var(--r-sm); flex-shrink:0;">Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="settings-footer">
+        <span class="settings-footer-note">Saved in localStorage · overrides config.json</span>
+        <button id="reset-config-btn" class="btn btn--danger" type="button" style="padding:8px 16px; border-radius:var(--r-sm);">↺ Reset defaults</button>
+      </div>
+    </div>
+
+    <main id="server-grid" role="list" aria-label="Discovered local servers"></main>
+
+    <div id="empty-state" aria-live="polite">
+      <div class="empty-icon">⊘</div>
+      <p class="empty-title">No servers detected</p>
+      <p class="empty-hint">Start a dev server and press <kbd>R</kbd> to rescan</p>
+    </div>
+
+    <footer>
+      Press <kbd>R</kbd> to rescan &nbsp;·&nbsp; <kbd>C</kbd> to configure &nbsp;·&nbsp; Auto-discovers all servers on localhost
+    </footer>
+  </div>
+
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script>
+    // ─── Config ───────────────────────────────────────────────────────────────
+
+    let defaultConfig = null;
+    let config = null;
+    const LS_KEY = 'checklocal_config';
+
+    const BUILTIN = {
+      scanRange: { start: 1024, end: 10000 },
+      batchSize: 30,
+      openThresholdMs: 150,
+      probeTimeoutMs: 2500,
+      fetchConfirmTimeoutMs: 400,
+      httpsPorts: [443, 8443],
+      portHints: {
+        "443":"HTTPS","1313":"Hugo","3000":"React / Next.js","3001":"React (alt)",
+        "3002":"React (alt)","3333":"Netlify Dev","4000":"Jekyll / Phoenix",
+        "4200":"Angular","4321":"Astro","5000":"Flask / Svelte","5173":"Vite",
+        "5174":"Vite (alt)","6006":"Storybook","8000":"Django / FastAPI",
+        "8001":"Django (alt)","8080":"Spring Boot / Vue","8081":"Dev Proxy",
+        "8443":"HTTPS Dev","8888":"Jupyter","9000":"SonarQube / PHP","9090":"Prometheus"
+      }
+    };
+
+    async function loadConfig() {
+      try {
+        const res = await fetch('./config.json');
+        if (res.ok) defaultConfig = await res.json();
+      } catch {}
+      if (!defaultConfig) defaultConfig = structuredClone(BUILTIN);
+
+      const stored = localStorage.getItem(LS_KEY);
+      if (stored) {
+        try {
+          const ov = JSON.parse(stored);
+          config = { ...defaultConfig };
+          if (ov.scanRange) config.scanRange = { ...defaultConfig.scanRange, ...ov.scanRange };
+          if (ov.batchSize) config.batchSize = ov.batchSize;
+          if (ov.portHints) config.portHints = { ...defaultConfig.portHints, ...ov.portHints };
+          return;
+        } catch {}
+      }
+      config = structuredClone(defaultConfig);
+    }
+
+    function saveConfig() {
+      const d = {};
+      const dc = defaultConfig;
+      if (config.scanRange.start !== dc.scanRange.start || config.scanRange.end !== dc.scanRange.end)
+        d.scanRange = config.scanRange;
+      if (config.batchSize !== dc.batchSize) d.batchSize = config.batchSize;
+      if (JSON.stringify(config.portHints) !== JSON.stringify(dc.portHints)) d.portHints = config.portHints;
+      if (Object.keys(d).length) localStorage.setItem(LS_KEY, JSON.stringify(d));
+      else localStorage.removeItem(LS_KEY);
+    }
+
+    function resetConfig() {
+      localStorage.removeItem(LS_KEY);
+      config = structuredClone(defaultConfig);
+      Settings.render();
+    }
+
+    // ─── Helpers ──────────────────────────────────────────────────────────────
+
+    function selfPort() {
+      const p = window.location.port;
+      return p ? parseInt(p, 10) : (location.protocol === 'https:' ? 443 : 80);
+    }
+
+    function proto(port) {
+      return (config.httpsPorts || []).includes(port) ? 'https' : 'http';
+    }
+
+    function label(port) {
+      if (port === selfPort()) return 'checklocal (this page)';
+      return (config.portHints || {})[String(port)] || `localhost:${port}`;
+    }
+
+    // ─── Scanner Engine ──────────────────────────────────────────────────────
+
+    function probePort(port) {
+      return new Promise((resolve) => {
+        const t0 = performance.now();
+        const img = new Image();
+        let done = false;
+        const finish = (open) => {
+          if (done) return; done = true;
+          resolve({ port, open, elapsed: Math.round(performance.now() - t0) });
+        };
+        img.onerror = () => finish((performance.now() - t0) < config.openThresholdMs);
+        img.onload  = () => finish(true);
+        setTimeout(() => finish(false), config.probeTimeoutMs);
+        img.src = `${proto(port)}://localhost:${port}/favicon.ico?_=${Math.random().toString(36).slice(2)}`;
+      });
+    }
+
+    async function confirmHttp(port) {
+      const c = new AbortController();
+      const t = setTimeout(() => c.abort(), config.fetchConfirmTimeoutMs);
+      try {
+        await fetch(`${proto(port)}://localhost:${port}/`, { mode: 'no-cors', signal: c.signal });
+        clearTimeout(t); return true;
+      } catch (e) { clearTimeout(t); return e.name === 'AbortError'; }
+    }
+
+    async function extractMeta(port) {
+      try {
+        const c = new AbortController();
+        setTimeout(() => c.abort(), 2500);
+        const r = await fetch(`${proto(port)}://localhost:${port}/`, { mode: 'cors', signal: c.signal });
+        const ct = r.headers.get('content-type') || '';
+        if (ct.includes('application/json')) return { title: null, isApi: true };
+        if (ct.includes('text/html')) {
+          const html = await r.text();
+          const m = html.match(/<title[^>]*>([^<]+)<\/title>/i);
+          return { title: m ? m[1].trim() : null, isApi: false };
+        }
+      } catch {}
+      return { title: null, isApi: false };
+    }
+
+    /**
+     * Build port list: known dev ports first (from portHints keys + self port),
+     * then fill in the rest of the range. No duplicates.
+     */
+    function buildPortList() {
+      const { start, end } = config.scanRange;
+      const own = selfPort();
+      const seen = new Set();
+      const list = [];
+
+      const add = (p) => { if (!seen.has(p) && p >= 1 && p <= 65535) { seen.add(p); list.push(p); } };
+
+      // Phase 1: "favorites" — the page's own port + all labeled ports
+      add(own);
+      const hintPorts = Object.keys(config.portHints || {}).map(Number).sort((a, b) => a - b);
+      hintPorts.forEach(add);
+
+      // Phase 2: the full range (skipping already-queued favorites)
+      for (let p = start; p <= end; p++) add(p);
+
+      // Also ensure own port is included even if outside range
+      add(own);
+
+      return list;
+    }
+
+    /** How many ports are in the "favorites" phase */
+    function favoritesCount() {
+      const own = selfPort();
+      const hints = new Set(Object.keys(config.portHints || {}).map(Number));
+      hints.add(own);
+      return hints.size;
+    }
+
+    /**
+     * Scan in two phases:
+     *  1. Favorites batch (instant results for known dev ports)
+     *  2. Range sweep in batches (discovers anything else)
+     *
+     * Calls onFound(server) the instant each server is confirmed.
+     */
+    async function scanAll(onProgress, onFound, onPhase) {
+      const ports = buildPortList();
+      const total = ports.length;
+      const favCount = favoritesCount();
+      const batchSize = config.batchSize || 30;
+      const found = [];
+      const foundSet = new Set();
+      let scanned = 0;
+
+      onPhase('favorites', favCount, total);
+
+      for (let i = 0; i < total; i += batchSize) {
+        const batch = ports.slice(i, i + batchSize);
+
+        // Switch to range phase when we pass favorites
+        if (i === 0 && batch.length >= favCount) {
+          // still in favorites
+        } else if (i + batchSize > favCount && i < favCount) {
+          // crossing over
+        } else if (i >= favCount && scanned < favCount + batchSize) {
+          onPhase('range', scanned, total);
+        }
+
+        const results = await Promise.allSettled(batch.map(p => probePort(p)));
+        const open = results.filter(r => r.status === 'fulfilled' && r.value.open).map(r => r.value);
+
+        await Promise.allSettled(open.map(async (c) => {
+          if (foundSet.has(c.port)) return; // dedupe
+          const ok = await confirmHttp(c.port);
+          if (ok) {
+            foundSet.add(c.port);
+            const server = {
+              port: c.port,
+              elapsed: c.elapsed,
+              framework: label(c.port),
+              isHttps: (config.httpsPorts || []).includes(c.port),
+              isSelf: c.port === selfPort(),
+            };
+            found.push(server);
+            onFound(server);
+          }
+        }));
+
+        scanned += batch.length;
+        onProgress(Math.min(scanned, total), total);
+      }
+
+      return found;
+    }
+
+    // ─── Toast ────────────────────────────────────────────────────────────────
+
+    function toast({ icon, title, msg, cmd }) {
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.innerHTML = `
+        <span class="toast-icon">${icon || ''}</span>
+        <div class="toast-body">
+          <div class="toast-title">${title}</div>
+          ${msg ? `<div class="toast-msg">${msg}</div>` : ''}
+          ${cmd ? `<code class="toast-cmd">${cmd}</code>` : ''}
+        </div>
+      `;
+      const container = document.getElementById('toast-container');
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 4200);
+    }
+
+    function killCmd(port) {
+      const isMac = navigator.platform.toUpperCase().includes('MAC');
+      if (isMac) return `lsof -ti:${port} | xargs kill -9`;
+      return `fuser -k ${port}/tcp`;
+    }
+
+    async function copyKillCommand(port, event) {
+      event.stopPropagation();
+      const cmd = killCmd(port);
+      try {
+        await navigator.clipboard.writeText(cmd);
+        toast({
+          icon: '&#x2702;',
+          title: `Kill command copied`,
+          msg: `Paste this in your terminal to kill the server on port ${port}`,
+          cmd
+        });
+      } catch {
+        toast({ icon: '&#x26A0;', title: 'Copy failed', msg: 'Your browser blocked clipboard access. Manually copy:' , cmd });
+      }
+    }
+
+    // ─── Card ────────────────────────────────────────────────────────────────
+
+    function showFallback(port, txt) {
+      const w = document.getElementById(`thumb-${port}`);
+      if (!w) return;
+      const iframe = w.querySelector('iframe');
+      const fb = w.querySelector('.thumb-fallback');
+      if (iframe) iframe.style.display = 'none';
+      if (fb) {
+        fb.style.display = 'flex';
+        if (txt) { const l = fb.querySelector('.thumb-fallback-label'); if (l) l.textContent = txt; }
+      }
+    }
+
+    function setupIframeFallback(iframe, port) {
+      let loaded = false;
+      iframe.addEventListener('load', () => {
+        loaded = true;
+        setTimeout(() => {
+          try {
+            const d = iframe.contentDocument;
+            if (!d || !d.body || d.body.innerHTML.trim() === '') showFallback(port);
+          } catch { showFallback(port); }
+        }, 3000);
+      });
+      setTimeout(() => { if (!loaded) showFallback(port); }, 8000);
+    }
+
+    function createCard(server, index) {
+      const { port, elapsed, framework, isHttps, isSelf } = server;
+      const url = `${proto(port)}://localhost:${port}/`;
+      const card = document.createElement('article');
+      card.className = 'server-card' + (isSelf ? ' is-self' : '');
+      card.style.animationDelay = `${index * 60}ms`;
+      card.setAttribute('role', 'listitem');
+      card.setAttribute('aria-label', `Server on localhost:${port}`);
+      card.tabIndex = 0;
+
+      card.innerHTML = `
+        <div class="card-thumbnail" id="thumb-${port}">
+          <iframe src="${url}" sandbox="allow-same-origin allow-scripts allow-forms"
+            loading="lazy" title="Preview of localhost:${port}" aria-hidden="true"></iframe>
+          <div class="online-dot" title="Online"></div>
+          <div class="thumb-fallback">
+            <span class="thumb-fallback-port">:${port}</span>
+            <span class="thumb-fallback-label">Preview unavailable</span>
+          </div>
+        </div>
+        <div class="card-info">
+          <div class="card-header">
+            <img class="card-favicon" src="${proto(port)}://localhost:${port}/favicon.ico"
+              alt="" width="16" height="16" onerror="this.style.display='none'" />
+            <span class="card-title" id="title-${port}">${framework}</span>
+            <button class="card-action card-kill" title="Copy kill command for :${port}"
+              aria-label="Copy kill command for port ${port}" data-port="${port}">&#x25A0;</button>
+            <a href="${url}" target="_blank" rel="noopener noreferrer"
+              class="card-action" title="Open in new tab"
+              aria-label="Open localhost:${port} in new tab">&#x2197;</a>
+          </div>
+          <div class="card-badges" id="badges-${port}">
+            <span class="badge badge--port">:${port}</span>
+            ${framework !== `localhost:${port}` ? `<span class="badge badge--framework">${framework}</span>` : ''}
+            ${isHttps ? '<span class="badge badge--https">HTTPS</span>' : ''}
+            ${isSelf ? '<span class="badge badge--self">this page</span>' : ''}
+            <span class="badge badge--time">${elapsed}ms</span>
+          </div>
+        </div>
+      `;
+
+      setupIframeFallback(card.querySelector('iframe'), port);
+
+      card.querySelector('.card-kill').addEventListener('click', (e) => copyKillCommand(port, e));
+
+      const open = () => window.open(url, '_blank', 'noopener,noreferrer');
+      card.addEventListener('click', (e) => { if (!e.target.closest('.card-action') && !e.target.closest('a')) open(); });
+      card.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+      return card;
+    }
+
+    async function enrichCard(server) {
+      const meta = await extractMeta(server.port);
+      if (meta.title) {
+        const el = document.getElementById(`title-${server.port}`);
+        if (el) el.textContent = meta.title;
+      }
+      if (meta.isApi) {
+        showFallback(server.port, 'API Server');
+        const b = document.getElementById(`badges-${server.port}`);
+        if (b && !b.querySelector('.badge--api')) {
+          const s = document.createElement('span');
+          s.className = 'badge badge--api'; s.textContent = 'API'; b.appendChild(s);
+        }
+      }
+    }
+
+    // ─── Settings UI ─────────────────────────────────────────────────────────
+
+    const Settings = {
+      isOpen: false,
+
+      init() {
+        document.getElementById('settings-btn').addEventListener('click', () => this.toggle());
+        document.getElementById('add-hint-btn').addEventListener('click', () => this.addHint());
+        document.getElementById('add-hint-name').addEventListener('keydown', (e) => { if (e.key === 'Enter') this.addHint(); });
+        document.getElementById('reset-config-btn').addEventListener('click', () => {
+          if (confirm('Reset all configuration to defaults?')) resetConfig();
+        });
+
+        // Range & batch inputs — save on change
+        for (const id of ['range-start', 'range-end', 'batch-size']) {
+          document.getElementById(id).addEventListener('change', () => this.saveRange());
+        }
+      },
+
+      toggle() {
+        this.isOpen = !this.isOpen;
+        document.getElementById('settings-panel').classList.toggle('open', this.isOpen);
+        document.getElementById('settings-btn').setAttribute('aria-expanded', String(this.isOpen));
+        if (this.isOpen) this.render();
+      },
+
+      render() {
+        document.getElementById('range-start').value = config.scanRange.start;
+        document.getElementById('range-end').value = config.scanRange.end;
+        document.getElementById('batch-size').value = config.batchSize;
+        this.renderHints();
+      },
+
+      saveRange() {
+        const s = parseInt(document.getElementById('range-start').value, 10);
+        const e = parseInt(document.getElementById('range-end').value, 10);
+        const b = parseInt(document.getElementById('batch-size').value, 10);
+        if (s >= 1 && e <= 65535 && s < e) config.scanRange = { start: s, end: e };
+        if (b >= 5 && b <= 200) config.batchSize = b;
+        saveConfig();
+      },
+
+      renderHints() {
+        const list = document.getElementById('hints-list');
+        list.innerHTML = '';
+        Object.entries(config.portHints || {}).sort((a, b) => Number(a[0]) - Number(b[0])).forEach(([port, name]) => {
+          const row = document.createElement('div');
+          row.className = 'hint-row';
+          row.innerHTML = `
+            <span class="hint-port-label">:${port}</span>
+            <input class="hint-name" type="text" value="${name}" aria-label="Label for port ${port}" />
+            <button class="hint-remove" title="Remove" aria-label="Remove label for port ${port}">×</button>
+          `;
+          row.querySelector('.hint-name').addEventListener('change', (ev) => {
+            const v = ev.target.value.trim();
+            if (v) config.portHints[port] = v; else delete config.portHints[port];
+            saveConfig();
+          });
+          row.querySelector('.hint-remove').addEventListener('click', () => {
+            delete config.portHints[port];
+            saveConfig();
+            this.renderHints();
+          });
+          list.appendChild(row);
+        });
+      },
+
+      addHint() {
+        const pIn = document.getElementById('add-hint-port');
+        const nIn = document.getElementById('add-hint-name');
+        const p = parseInt(pIn.value, 10);
+        const n = nIn.value.trim();
+        if (!p || p < 1 || p > 65535 || !n) return;
+        if (!config.portHints) config.portHints = {};
+        config.portHints[String(p)] = n;
+        saveConfig(); this.renderHints();
+        pIn.value = ''; nIn.value = ''; pIn.focus();
+      }
+    };
+
+    // ─── App Controller ──────────────────────────────────────────────────────
+
+    const App = {
+      scanning: false,
+      cardIndex: 0,
+
+      async init() {
+        await loadConfig();
+        Settings.init();
+        document.getElementById('scan-btn').addEventListener('click', () => this.scan());
+        document.addEventListener('keydown', (e) => {
+          if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+          if (document.activeElement !== document.body) return;
+          if (e.key === 'r') this.scan();
+          if (e.key === 'c') Settings.toggle();
+        });
+        this.scan();
+      },
+
+      async scan() {
+        if (this.scanning) return;
+        this.scanning = true;
+        this.cardIndex = 0;
+        const grid = document.getElementById('server-grid');
+        const empty = document.getElementById('empty-state');
+        const fill = document.querySelector('.scan-progress-fill');
+        grid.innerHTML = '';
+        empty.style.display = 'none';
+        fill.style.width = '0%';
+
+        const total = buildPortList().length;
+        this.setUI('scanning', `Scanning ${total} ports…`);
+
+        const found = await scanAll(
+          (done, total) => {
+            const pct = Math.round((done / total) * 100);
+            fill.style.width = pct + '%';
+            this.setStatus(`⟳ ${done} / ${total} ports scanned`);
+          },
+          (server) => {
+            grid.appendChild(createCard(server, this.cardIndex++));
+            enrichCard(server);
+          },
+          (phase, _, total) => {
+            if (phase === 'favorites') this.setStatus(`⟳ Scanning known dev ports first…`);
+            else this.setStatus(`⟳ Sweeping range ${config.scanRange.start}–${config.scanRange.end}…`);
+          }
+        );
+
+        this.scanning = false;
+        this.setUI('idle');
+        fill.style.width = '100%';
+
+        if (found.length === 0) {
+          empty.style.display = 'flex';
+          this.setStatus('No servers found');
+        } else {
+          this.setStatus(`✓ Found ${found.length} server${found.length !== 1 ? 's' : ''}`);
+        }
+      },
+
+      setUI(state, status) {
+        const btn = document.getElementById('scan-btn');
+        const bar = document.getElementById('scan-progress');
+        if (state === 'scanning') {
+          btn.disabled = true; btn.classList.add('scanning'); bar.classList.add('active');
+          if (status) this.setStatus(status);
+        } else {
+          btn.disabled = false; btn.classList.remove('scanning'); bar.classList.remove('active');
+        }
+      },
+
+      setStatus(t) { document.getElementById('status-text').textContent = t; }
+    };
+
+    document.addEventListener('DOMContentLoaded', () => App.init());
+  </script>
+</body>
+</html>
