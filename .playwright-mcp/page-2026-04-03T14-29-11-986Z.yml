@@ -1,0 +1,152 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - link "checklocal" [ref=e4] [cursor=pointer]:
+        - /url: /
+      - generic [ref=e5]:
+        - link "Features" [ref=e6] [cursor=pointer]:
+          - /url: "#features"
+        - link "How it works" [ref=e7] [cursor=pointer]:
+          - /url: "#how"
+        - link "GitHub" [ref=e8] [cursor=pointer]:
+          - /url: https://github.com/pavanmadiraju91/checklocal
+          - img [ref=e9]
+          - text: GitHub
+  - generic [ref=e12]:
+    - generic [ref=e13]: One HTML file. No install. No dependencies.
+    - heading "You have servers running you forgot about." [level=1] [ref=e15]:
+      - text: You have servers running
+      - text: you forgot about.
+    - paragraph [ref=e16]:
+      - text: That port 3000 from yesterday's React session. The Django server you started last week. The Jupyter notebook from who-knows-when. They're all still running, eating your RAM and hogging your ports.
+      - strong [ref=e17]: checklocal
+      - text: finds all of them in 3 seconds.
+    - generic [ref=e18]:
+      - generic [ref=e19]:
+        - code [ref=e20]: $ curl -fsSL https://raw.githubusercontent.com/pavanmadiraju91/checklocal/main/app.html -o checklocal.html
+        - button "Copy" [ref=e21] [cursor=pointer]
+      - paragraph [ref=e22]:
+        - text: then run
+        - button "python3 -m http.server 9999" [ref=e23] [cursor=pointer]:
+          - text: python3 -m http.server 9999
+          - img [ref=e24]
+        - text: and open
+        - button "localhost:9999/checklocal.html" [ref=e26] [cursor=pointer]:
+          - text: localhost:9999/checklocal.html
+          - img [ref=e27]
+  - generic [ref=e29]:
+    - paragraph [ref=e30]:
+      - text: Open it up and you see exactly what's running. No guessing, no
+      - code [ref=e31]: lsof
+      - text: ", no grepping."
+    - generic [ref=e32]:
+      - generic [ref=e37]: localhost:9999/checklocal.html
+      - generic [ref=e38]:
+        - generic [ref=e39]:
+          - generic [ref=e40]: checklocal
+          - generic [ref=e42]: Scanning
+          - generic [ref=e43]: Found 3 servers
+        - generic [ref=e46]:
+          - generic [ref=e47]:
+            - generic [ref=e49]: :3000
+            - generic [ref=e51]:
+              - generic [ref=e52]: React / Next.js
+              - generic [ref=e53]:
+                - generic [ref=e54]: :3000
+                - generic [ref=e55]: Next.js
+                - generic [ref=e56]: 8ms
+          - generic [ref=e57]:
+            - generic [ref=e59]: :8080
+            - generic [ref=e61]:
+              - generic [ref=e62]: Spring Boot / Vue
+              - generic [ref=e63]:
+                - generic [ref=e64]: :8080
+                - generic [ref=e65]: Spring
+                - generic [ref=e66]: 14ms
+          - generic [ref=e67]:
+            - generic [ref=e69]: :5173
+            - generic [ref=e71]:
+              - generic [ref=e72]: Vite
+              - generic [ref=e73]:
+                - generic [ref=e74]: :5173
+                - generic [ref=e75]: Vite
+                - generic [ref=e76]: 5ms
+  - generic [ref=e78]:
+    - generic [ref=e79]:
+      - paragraph [ref=e80]: The problem
+      - heading "You manage servers by memory. That doesn't scale." [level=2] [ref=e81]:
+        - text: You manage servers by memory.
+        - text: That doesn't scale.
+      - paragraph [ref=e82]:
+        - text: You
+        - code [ref=e83]: ctrl+c
+        - text: one terminal, forget another, start a new project on a port that's already taken, get cryptic EADDRINUSE errors, and spend 5 minutes running
+        - code [ref=e84]: lsof -i :3000
+        - text: to figure out what's going on. Every. Single. Time.
+    - generic [ref=e85]:
+      - generic [ref=e86]:
+        - generic [ref=e87]: 🔍
+        - heading "Finds servers you forgot" [level=3] [ref=e88]
+        - paragraph [ref=e89]: Scans well-known dev ports first for instant results, then sweeps a full configurable range. If something is listening on localhost, checklocal finds it.
+      - generic [ref=e90]:
+        - generic [ref=e91]: 🖼
+        - heading "Shows you what's inside" [level=3] [ref=e92]
+        - paragraph [ref=e93]: Each server gets a live thumbnail — a scaled-down iframe of the actual running page. You see your React app, your Django admin, your Jupyter notebook. Not just a port number.
+      - generic [ref=e94]:
+        - generic [ref=e95]: 🏷
+        - heading "Knows your stack" [level=3] [ref=e96]
+        - paragraph [ref=e97]: Port 3000? Probably React. Port 8000? Django or FastAPI. Port 5173? Vite. Recognizes 20+ frameworks by their default ports and extracts real page titles when it can.
+      - generic [ref=e98]:
+        - generic [ref=e99]: ⚙
+        - heading "Your rules, not ours" [level=3] [ref=e100]
+        - paragraph [ref=e101]: Change the scan range, batch size, or port labels right from the UI. Drop a config.json next to the file for team-wide defaults. Everything persists in localStorage.
+      - generic [ref=e102]:
+        - generic [ref=e103]: ■
+        - generic [ref=e104]:
+          - heading "Kill a server in two seconds" [level=3] [ref=e105]
+          - paragraph [ref=e106]: See a server you don't need? Click the stop button. The right kill command for your OS is copied to your clipboard — paste it in your terminal and it's gone.
+          - button "lsof -ti:3000 | xargs kill -9" [ref=e107] [cursor=pointer]:
+            - text: lsof -ti:3000 | xargs kill -9
+            - img [ref=e108]
+  - generic [ref=e111]:
+    - generic [ref=e112]:
+      - paragraph [ref=e113]: How it works
+      - heading "No magic. Just timing." [level=2] [ref=e114]
+      - paragraph [ref=e115]: Imagine knocking on every door in a hotel hallway. Occupied rooms answer quickly. Empty rooms... silence. checklocal does the same thing with your ports — and it takes about 3 seconds.
+    - generic [ref=e116]:
+      - generic [ref=e119]:
+        - heading "You download one HTML file" [level=3] [ref=e120]
+        - paragraph [ref=e121]: That's the entire install. No npm. No pip. No Docker. One curl command and you have it. It's 40KB.
+      - generic [ref=e124]:
+        - heading "You serve it with any HTTP server" [level=3] [ref=e125]
+        - paragraph [ref=e126]:
+          - code [ref=e127]: python3 -m http.server
+          - text: ","
+          - code [ref=e128]: npx serve
+          - text: ", PHP, anything. Browsers block localhost probes from file:// pages, so it needs to be served over HTTP. That's the only requirement."
+      - generic [ref=e131]:
+        - heading "It knocks on every port" [level=3] [ref=e132]
+        - paragraph [ref=e133]: The page sends a tiny image request to each port. On loopback, an open HTTP port responds in under 30 milliseconds. A closed port takes 200ms+ to fail. That timing difference — that's the entire trick. No special APIs, no permissions, just the speed of light on a wire.
+      - generic [ref=e136]:
+        - heading "You see everything at a glance" [level=3] [ref=e137]
+        - paragraph [ref=e138]: Each server appears as a card with a live miniature preview. You see your actual app rendered inside a tiny iframe. Click it to open, click the stop button to copy a kill command. Done.
+  - generic [ref=e140]:
+    - generic [ref=e141]:
+      - paragraph [ref=e142]: Get started
+      - heading "Three lines. You'll never run lsof again." [level=2] [ref=e143]:
+        - text: Three lines. You'll never run
+        - code [ref=e144]: lsof
+        - text: again.
+    - generic [ref=e145] [cursor=pointer]:
+      - button "Copy all" [ref=e146]
+      - text: "# Download"
+      - text: curl -O https://raw.githubusercontent.com/pavanmadiraju91/checklocal/main/app.html
+      - text: "# Serve"
+      - text: python3 -m http.server 9999
+      - text: "# Open"
+      - text: open http://localhost:9999/app.html
+  - contentinfo [ref=e147]:
+    - generic [ref=e148]:
+      - link "github.com/pavanmadiraju91/checklocal" [ref=e149] [cursor=pointer]:
+        - /url: https://github.com/pavanmadiraju91/checklocal
+      - text: · MIT License

@@ -1,0 +1,65 @@
+- generic [active] [ref=e1]:
+  - navigation [ref=e2]:
+    - generic [ref=e3]:
+      - link "checklocal" [ref=e4] [cursor=pointer]:
+        - /url: /
+      - link "GitHub" [ref=e5] [cursor=pointer]:
+        - /url: https://github.com/pavanmadiraju91/checklocal
+        - img [ref=e6]
+        - text: GitHub
+  - generic [ref=e8]:
+    - heading "You have servers running you forgot about." [level=1] [ref=e9]
+    - paragraph [ref=e10]:
+      - text: That port 3000 from yesterday. The Django server from last week. They're eating your RAM and hogging your ports.
+      - strong [ref=e11]: checklocal
+      - text: finds all of them in 3 seconds.
+    - generic [ref=e12]:
+      - generic [ref=e13] [cursor=pointer]:
+        - code [ref=e14]: $ curl -fsSL https://raw.githubusercontent.com/pavanmadiraju91/checklocal/main/app.html -o checklocal.html
+        - button "Copy" [ref=e15]
+      - paragraph [ref=e16]:
+        - text: then
+        - button "python3 -m http.server 9999" [ref=e17] [cursor=pointer]
+        - text: and open
+        - button "localhost:9999/checklocal.html" [ref=e18] [cursor=pointer]
+  - generic [ref=e20]:
+    - generic [ref=e25]: localhost:9999/checklocal.html
+    - generic [ref=e26]:
+      - generic [ref=e27]:
+        - generic [ref=e28]: checklocal
+        - generic [ref=e30]: Scanning
+        - generic [ref=e31]: Found 3 servers
+      - generic [ref=e34]:
+        - generic [ref=e35]:
+          - generic [ref=e37]: :3000
+          - generic [ref=e39]:
+            - generic [ref=e40]: React / Next.js
+            - generic [ref=e41]:
+              - generic [ref=e42]: :3000
+              - generic [ref=e43]: Next.js
+              - generic [ref=e44]: 8ms
+        - generic [ref=e45]:
+          - generic [ref=e47]: :8080
+          - generic [ref=e49]:
+            - generic [ref=e50]: Spring Boot
+            - generic [ref=e51]:
+              - generic [ref=e52]: :8080
+              - generic [ref=e53]: Spring
+              - generic [ref=e54]: 14ms
+        - generic [ref=e55]:
+          - generic [ref=e57]: :5173
+          - generic [ref=e59]:
+            - generic [ref=e60]: Vite
+            - generic [ref=e61]:
+              - generic [ref=e62]: :5173
+              - generic [ref=e63]: Vite
+              - generic [ref=e64]: 5ms
+  - generic [ref=e65]:
+    - paragraph [ref=e66]: See a server you don't need? Click the stop button and paste the command.
+    - button "lsof -ti:3000 | xargs kill -9" [ref=e67] [cursor=pointer]:
+      - text: lsof -ti:3000 | xargs kill -9
+      - img [ref=e68]
+  - contentinfo [ref=e70]:
+    - link "github.com/pavanmadiraju91/checklocal" [ref=e71] [cursor=pointer]:
+      - /url: https://github.com/pavanmadiraju91/checklocal
+    - text: · MIT

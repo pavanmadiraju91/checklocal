@@ -1,0 +1,33 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - heading "checklocal" [level=1] [ref=e4]: checklocal
+    - paragraph [ref=e6]: // auto-discover every server on localhost
+    - generic [ref=e7]:
+      - button "Scan for local servers" [disabled] [ref=e8]:
+        - generic [ref=e9]: ⟳
+        - text: Scan
+      - button "⚙ Configure" [ref=e10] [cursor=pointer]
+      - generic [ref=e11]: ⟳ Scanning known dev ports first…
+  - text: //
+  - list "Discovered local servers" [ref=e14]:
+    - listitem "Server on localhost:8080" [ref=e15] [cursor=pointer]:
+      - generic [ref=e16]:
+        - iframe [ref=e17]:
+          
+        - generic "Online" [ref=e18]
+      - generic [ref=e19]:
+        - generic [ref=e20]:
+          - generic [ref=e21]: Spring Boot / Vue
+          - link "Open localhost:8080 in new tab" [ref=e22]:
+            - /url: http://localhost:8080/
+            - text: ↗
+        - generic [ref=e23]:
+          - generic [ref=e24]: :8080
+          - generic [ref=e25]: Spring Boot / Vue
+          - generic [ref=e26]: 11ms
+  - contentinfo [ref=e27]:
+    - text: Press
+    - generic [ref=e28]: R
+    - text: to rescan ·
+    - generic [ref=e29]: C
+    - text: to configure · Auto-discovers all servers on localhost

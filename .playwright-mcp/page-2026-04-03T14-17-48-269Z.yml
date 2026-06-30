@@ -1,0 +1,125 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - generic [ref=e4]: zero dependencies · single HTML file · runs anywhere
+    - heading "See every server on your machine" [level=1] [ref=e6]:
+      - text: See
+      - emphasis [ref=e7]: every
+      - text: server
+      - text: on your machine
+    - paragraph [ref=e8]: Open one page. Instantly discover every local server running on your machine. Live previews, framework detection, and one-click kill commands.
+    - button "Copy install command" [ref=e9] [cursor=pointer]:
+      - code [ref=e10]: $ curl -fsSL https://raw.githubusercontent.com/pavanmadiraju91/checklocal/main/app.html -o checklocal.html
+      - button "Copy" [ref=e11]
+    - generic [ref=e12]:
+      - text: "then:"
+      - code [ref=e13]: python3 -m http.server 9999
+      - text: and open
+      - code [ref=e14]: localhost:9999/checklocal.html
+  - generic [ref=e17]:
+    - generic [ref=e22]: localhost:9999
+    - generic [ref=e23]:
+      - generic [ref=e24]:
+        - generic [ref=e25]: checklocal
+        - generic [ref=e27]: ⟳ Scanning
+        - generic [ref=e28]: ✓ Found 3 servers
+      - generic [ref=e31]:
+        - generic [ref=e32]:
+          - generic [ref=e34]: :3000
+          - generic [ref=e36]:
+            - generic [ref=e37]: React / Next.js
+            - generic [ref=e38]:
+              - generic [ref=e39]: :3000
+              - generic [ref=e40]: Next.js
+              - generic [ref=e41]: 8ms
+        - generic [ref=e42]:
+          - generic [ref=e44]: :8080
+          - generic [ref=e46]:
+            - generic [ref=e47]: Spring Boot / Vue
+            - generic [ref=e48]:
+              - generic [ref=e49]: :8080
+              - generic [ref=e50]: Spring
+              - generic [ref=e51]: 14ms
+        - generic [ref=e52]:
+          - generic [ref=e54]: :5173
+          - generic [ref=e56]:
+            - generic [ref=e57]: Vite
+            - generic [ref=e58]:
+              - generic [ref=e59]: :5173
+              - generic [ref=e60]: Vite
+              - generic [ref=e61]: 5ms
+  - generic [ref=e63]:
+    - generic [ref=e64]:
+      - paragraph [ref=e65]: // how it works
+      - heading "Embarrassingly simple" [level=2] [ref=e66]
+      - paragraph [ref=e67]: Like checking every door on a hallway to see which rooms have the lights on. No install, no backend, no dependencies.
+    - generic [ref=e68]:
+      - generic [ref=e71]:
+        - heading "Download one file" [level=3] [ref=e72]
+        - paragraph [ref=e73]: It's a single HTML file. Curl it, save it, drag it into a folder. That's your entire install. No npm, no pip, no brew.
+      - generic [ref=e76]:
+        - heading "Serve it locally" [level=3] [ref=e77]
+        - paragraph [ref=e78]:
+          - text: Any static file server works.
+          - code [ref=e79]: python3 -m http.server
+          - text: ","
+          - code [ref=e80]: npx serve
+          - text: ","
+          - code [ref=e81]: php -S localhost:9999
+          - text: — whatever you have. It must be HTTP, not opened as a file, because browsers block localhost probes from
+          - code [ref=e82]: file://
+          - text: pages.
+      - generic [ref=e85]:
+        - heading "It finds everything" [level=3] [ref=e86]
+        - paragraph [ref=e87]: The page fires tiny image requests to every port in a configurable range. Open ports respond in under 30ms. Closed ports stall for 200ms+. That timing difference is the entire detection mechanism — no magic, just physics.
+      - generic [ref=e90]:
+        - heading "Live previews appear" [level=3] [ref=e91]
+        - paragraph [ref=e92]: Each discovered server gets a scaled-down iframe showing the actual live page. You see what's running — not just a port number, but the real thing. Click any card to open it in a new tab.
+  - generic [ref=e94]:
+    - generic [ref=e95]:
+      - paragraph [ref=e96]: // what you get
+      - heading "Built for developers who run too many things" [level=2] [ref=e97]:
+        - text: Built for developers
+        - text: who run too many things
+      - paragraph [ref=e98]: You know the feeling. Six terminals, four servers, and "what's on port 8080 again?"
+    - generic [ref=e99]:
+      - generic [ref=e100]:
+        - generic [ref=e101]: 🔍
+        - heading "Auto-discovery" [level=4] [ref=e102]
+        - paragraph [ref=e103]: Scans known dev ports first for instant results, then sweeps the full range. No hardcoded lists — it finds what's actually running.
+      - generic [ref=e104]:
+        - generic [ref=e105]: 🖼
+        - heading "Live thumbnails" [level=4] [ref=e106]
+        - paragraph [ref=e107]: Scaled iframes render the actual page content as a miniature preview. You see your app, not just a port number.
+      - generic [ref=e108]:
+        - generic [ref=e109]: 🏷
+        - heading "Framework detection" [level=4] [ref=e110]
+        - paragraph [ref=e111]: Recognizes React, Vite, Angular, Django, Spring Boot, Jupyter, and 20+ others by their default ports. Extracts page titles when CORS allows.
+      - generic [ref=e112]:
+        - generic [ref=e113]: ⚙
+        - heading "Fully configurable" [level=4] [ref=e114]
+        - paragraph [ref=e115]:
+          - text: Adjust scan range, batch size, and port labels from the UI or a
+          - code [ref=e116]: config.json
+          - text: file. Settings persist in localStorage.
+    - generic [ref=e117]:
+      - generic [ref=e118]: ■
+      - generic [ref=e119]:
+        - heading "One-click kill commands" [level=4] [ref=e120]
+        - paragraph [ref=e121]: Click the stop button on any card. The right command for your OS is copied to your clipboard — just paste it in your terminal.
+        - code [ref=e122]: lsof -ti:3000 | xargs kill -9
+  - generic [ref=e124]:
+    - generic [ref=e125]:
+      - paragraph [ref=e126]: // get started
+      - heading "Three lines. That's it." [level=2] [ref=e127]
+    - generic [ref=e128]:
+      - text: "# Download"
+      - text: curl -O https://raw.githubusercontent.com/pavanmadiraju91/checklocal/main/app.html
+      - text: "# Serve"
+      - text: python3 -m http.server 9999
+      - text: "# Open"
+      - text: open http://localhost:9999/checklocal.html
+  - contentinfo [ref=e129]:
+    - generic [ref=e130]:
+      - link "github.com/pavanmadiraju91/checklocal" [ref=e131] [cursor=pointer]:
+        - /url: https://github.com/pavanmadiraju91/checklocal
+      - text: · MIT License

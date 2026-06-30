@@ -1,0 +1,100 @@
+- generic [ref=e2]:
+  - banner [ref=e3]:
+    - heading "checklocal" [level=1] [ref=e4]: checklocal
+    - paragraph [ref=e6]: // auto-discover every server on localhost
+    - generic [ref=e7]:
+      - button "Scan for local servers" [ref=e8] [cursor=pointer]:
+        - generic [ref=e9]: ⟳
+        - text: Scan
+      - button "⚙ Configure" [ref=e10] [cursor=pointer]
+      - generic [ref=e11]: ✓ Found 2 servers
+  - text: //
+  - list "Discovered local servers" [ref=e14]:
+    - listitem "Server on localhost:8080" [ref=e15] [cursor=pointer]:
+      - generic [ref=e16]:
+        - generic "Online" [ref=e18]
+        - generic [ref=e31]:
+          - generic [ref=e32]: :8080
+          - generic [ref=e33]: Preview unavailable
+      - generic [ref=e19]:
+        - generic [ref=e20]:
+          - generic [ref=e21]: Spring Boot / Vue
+          - link "Open localhost:8080 in new tab" [ref=e22]:
+            - /url: http://localhost:8080/
+            - text: ↗
+        - generic [ref=e23]:
+          - generic [ref=e24]: :8080
+          - generic [ref=e25]: Spring Boot / Vue
+          - generic [ref=e26]: 11ms
+    - listitem "Server on localhost:9999" [ref=e34] [cursor=pointer]:
+      - generic [ref=e35]:
+        - iframe [active] [ref=e36]:
+          - generic [ref=f5e2]:
+            - banner [ref=f5e3]:
+              - heading "checklocal" [level=1] [ref=f5e4]: checklocal
+              - paragraph [ref=f5e6]: // auto-discover every server on localhost
+              - generic [ref=f5e7]:
+                - button "Scan for local servers" [ref=f5e8] [cursor=pointer]:
+                  - generic [ref=f5e9]: ⟳
+                  - text: Scan
+                - button "⚙ Configure" [ref=f5e10] [cursor=pointer]
+                - generic [ref=f5e11]: ✓ Found 2 servers
+            - text: //
+            - list "Discovered local servers" [ref=f5e15]:
+              - listitem "Server on localhost:9999" [ref=f5e16] [cursor=pointer]:
+                - generic [ref=f5e17]:
+                  - generic "Online" [ref=f5e18]
+                  - generic [ref=f5e19]:
+                    - generic [ref=f5e20]: :9999
+                    - generic [ref=f5e21]: Preview unavailable
+                - generic [ref=f5e22]:
+                  - generic [ref=f5e23]:
+                    - generic [ref=f5e24]: checklocal
+                    - link "Open localhost:9999 in new tab" [ref=f5e25]:
+                      - /url: http://localhost:9999/
+                      - text: ↗
+                  - generic [ref=f5e26]:
+                    - generic [ref=f5e27]: :9999
+                    - generic [ref=f5e28]: checklocal (this page)
+                    - generic [ref=f5e29]: this page
+                    - generic [ref=f5e30]: 137ms
+              - listitem "Server on localhost:8080" [ref=f5e31] [cursor=pointer]:
+                - generic [ref=f5e32]:
+                  - generic "Online" [ref=f5e33]
+                  - generic [ref=f5e34]:
+                    - generic [ref=f5e35]: :8080
+                    - generic [ref=f5e36]: Preview unavailable
+                - generic [ref=f5e37]:
+                  - generic [ref=f5e38]:
+                    - generic [ref=f5e39]: Spring Boot / Vue
+                    - link "Open localhost:8080 in new tab" [ref=f5e40]:
+                      - /url: http://localhost:8080/
+                      - text: ↗
+                  - generic [ref=f5e41]:
+                    - generic [ref=f5e42]: :8080
+                    - generic [ref=f5e43]: Spring Boot / Vue
+                    - generic [ref=f5e44]: 137ms
+            - contentinfo [ref=f5e45]:
+              - text: Press
+              - generic [ref=f5e46]: R
+              - text: to rescan ·
+              - generic [ref=f5e47]: C
+              - text: to configure · Auto-discovers all servers on localhost
+        - generic "Online" [ref=e37]
+      - generic [ref=e38]:
+        - generic [ref=e39]:
+          - generic [ref=e40]: checklocal
+          - link "Open localhost:9999 in new tab" [ref=e41]:
+            - /url: http://localhost:9999/
+            - text: ↗
+        - generic [ref=e42]:
+          - generic [ref=e43]: :9999
+          - generic [ref=e44]: checklocal (this page)
+          - generic [ref=e45]: this page
+          - generic [ref=e46]: 9ms
+  - contentinfo [ref=e27]:
+    - text: Press
+    - generic [ref=e28]: R
+    - text: to rescan ·
+    - generic [ref=e29]: C
+    - text: to configure · Auto-discovers all servers on localhost

@@ -1,0 +1,43 @@
+[     697ms] [LOG] 
+..-''-'    ..'    ''  '''  '. ' .'-  - '.   .'- --'.-'-'  -''  '  .'''-.''...-
+ ..' ' ''''. -.-'' -'.'      ..''..-.  - '''' ..-. ' '-  '' '' .' '' - ' -  .'
+''  .  .'..-' --   .  .'''- '.  . ---' -  '- .'-  - ' -. -' ''-  --''.. ' -  '
+ ''..  . '..' ''  ''-' -'    ..-'. '--;r  -.- ' ''.    ---'.' -. '-'-..-   '' 
+ '''  .' '' -'' ''- '.'  ..' -..-'-."YztTr'' -. .. '.'. '-- ''.- . '-   .- -..
+-. . '''- --'--  '  .    . '-    - :(tfysfY='' '''' ..'..''--' '. '.'''.. - .-
+-  . ..-'''--'' '- ' '-. -.-  '   -'-~syfyz1r..-' '..   '.''   -'.   -'-   ''
+  '.- -  ''' '.  .'  '--.'..'.=}i~'' .'_	yfstY;. . '.' '-' -'....-' ' '... -'
+ -'  .    - - ' -  '   ''-  !Yffyzi,'' . :?ysttt1*-  .'- '  ''.  ''   ..  -'  
+.-- --' ' '.   '  ----' '''  +}tffysi~   ' :sszf1;.'..' -'  '-- ' ' -  '-- -
+ '.  --' '.'   ' ' .''-'<'''' .<]tttfsv,. .  _|yzzysT;'-''-... '..'  '' -- .  
+  '. -'-'   '---..'.''r1s1?  .(|?Lttyfszi)||(|izytsss1"'  '. ' ''''''  '-.'  
+'.'-.' ''    ' -- '- <1zszfi'.1syysszsytsyyfyzzsyzytyffsT*.'''  ' '- --'  '' .
+-.' '' . '. .-' ' - - .*1]>-.'1zsysszfztfysztfyszsssfszzstT* - ..'.'   '  '- -
+' .     .'  ''-'*i< -'''. . - 1ttzsftfzzfsytzzyysttfsftzfzffY*.'. '- --' . .' 
+ -'  - ''-'-.-=Tfyzl+.'  --' '1fszzsfsssfzyzfsfsyzzfyyt>|szzts1*-.'- .'..'-.'-
+--'. '' - '   _itsyff}>  '. ' Yyzsffzsfzstyzztzsfzsssff, ~(zftyz1*'-''' .'-  .
+ '.'..--  :. '- :itzzy1'.''' 'Tyyzysssfyysssszysyyfssfy~. -:?zfszy1r--.' -' ''
+'.-. '-'*1t~.'-' ,ist1 -' .'-1ztzzszsyfysttzsfsyyfyzty<.' ''_(sftfsY*--' -  '
+ '....-itftst|^'' -'~vY...--' Ttzsytzfztyfszffffzsytstzzi^- '-.,)ysfsyi. --.' 
+'.-.  -'"1tsyss/~--''-_  -. ' Yzzttyffstfyffsfzyfzsfstyfstv~'''- !yY*. '' .- 
+-'.' '''--=Tfysys?! ' ' ' .''.Tysszsftstsyzftyzzzyzysftzzszsi^ - .-: -. ''.'. 
+-'.'. .-.' ."Ttfsfs(:- ..-' -.Yyyfssysyyfzstfzsstzzsszy;Lyttssv: ''.'''  .. .'
+ ' -'-''' '--.;Ytzzff|_' .' '-Yytztzyzfzytfzztstttytyzf_ >{ttyY; -. '. '  -  .
+-.' .''-'   '  .=1zttz1' .-'-   .  ' .-'---...'.  '--.-.'  +ir .' '''.. '--.. 
+ -'..-' ' '''.'-'.;Tzf1 .' .. -.' '  '  -.- . ' ..'>xT)'''''  -- '.-   '  ''  
+. '' -  '-' '-' ' '.;1T . ' '.' -.  --  -'-'' '. 'vsffsY>'' .-. - .'-.  -''-' 
+- --''--.'' .' '- . -'+<??|/|=^..'  .~(|)||+. '   *Ty1='- '.  '.  -'-- .''' '
+....'''.   . .   '''''. *1fftft?,. -'-~vzzfzt[>' .'..>.'''-  -- ' ' .' '      
+  -'-' ..'--- .'-'. .' ' ';Ytttzz/:'' .'~vzyzssL<-- .' ' - - .''. '  - '   -- 
+'  -' -''.  '  -.-'..'- '-  "Tsfzfy~  - -!ifsszY^'   ' ' -- .   '''   .'''-' 
+ ' '.' ..''- ''-   - '''--'- .;Tftsss|_'  '.:iL=-''- .-'-..'..   ..- ' ' .'''-
+. .  -. ' -'' '.'''.   - '-'  ..rYttzft?:'  - ' . .. -.'-   '' --- -  '  --'- 
+''-'.- .'. --'''.'.     '''--.-.  rYfyyyf?~'    ...' - '  ....  .  '..'''' -' 
+ -'''. .-   -'--.   - '' -'-''-   . ;Tyt1=.... . -  '''' - ' -.  '' .''-  ' '.
+ '-  . '--'..   -- .'-'- '  '.  - '-.'"=' -'' '-    ' '   -''-.   - -- '     '
+ .'-   ' -- -- -' ..   '  '-.''''-'. ' '   ' - -''-''' ' ''''' .     '.- '-.-.
+'. . .'  '.''.'..-..''---'  .  ''.--.   ' -' .'.-''-''  https://raycast.com ''
+  -.- ---' ''  ..'-.'  '- '-.'  '--''-.. ''-    '  . ''' .'. -'.'-  .'- ''.'.                                                                     
+       @ https://ray.so/_next/static/chunks/87fc580bd61f4ed2.js:4
+[    1146ms] [ERROR] Access to fetch at 'https://raycast.com/' (redirected from 'https://ray.so/(code)?_rsc=1r34m') from origin 'https://ray.so' has been blocked by CORS policy: Response to preflight request doesn't pass access control check: Redirect is not allowed for a preflight request. @ https://ray.so/:0
+[    1147ms] [ERROR] Failed to load resource: net::ERR_FAILED @ https://raycast.com/:0

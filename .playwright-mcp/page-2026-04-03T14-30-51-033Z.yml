@@ -1,0 +1,475 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e3]:
+    - navigation [ref=e6]:
+      - generic [ref=e9]:
+        - paragraph [ref=e11]: "Introducing Oz: the orchestration platform for cloud agents."
+        - paragraph [ref=e13]:
+          - link "Learn more." [ref=e14] [cursor=pointer]:
+            - /url: ./oz
+      - generic [ref=e15]:
+        - generic [ref=e16]:
+          - link [ref=e17] [cursor=pointer]:
+            - /url: ./
+          - generic [ref=e20]:
+            - link "Terminal" [ref=e22] [cursor=pointer]:
+              - /url: ./terminal
+              - paragraph [ref=e24]: Terminal
+            - link "Oz" [ref=e28] [cursor=pointer]:
+              - /url: ./oz
+              - paragraph [ref=e30]: Oz
+            - paragraph [ref=e34] [cursor=pointer]: Resources
+            - link "Pricing" [ref=e38] [cursor=pointer]:
+              - /url: ./pricing
+              - paragraph [ref=e40]: Pricing
+            - link "Careers" [ref=e42] [cursor=pointer]:
+              - /url: ./careers
+              - paragraph [ref=e44]: Careers
+            - link "Enterprise" [ref=e46] [cursor=pointer]:
+              - /url: ./enterprise
+              - paragraph [ref=e48]: Enterprise
+        - generic [ref=e49]:
+          - link "Contact sales" [ref=e51] [cursor=pointer]:
+            - /url: ./contact-sales
+            - paragraph [ref=e53]: Contact sales
+          - link "Download for Mac" [ref=e57] [cursor=pointer]:
+            - /url: https://app.warp.dev/get_warp?package=dmg
+            - generic [ref=e58]:
+              - paragraph [ref=e60]: Download
+              - paragraph [ref=e62]: for Mac
+    - generic [ref=e65]:
+      - generic [ref=e66]:
+        - generic [ref=e68]:
+          - paragraph [ref=e69]: Warp is the agentic
+          - paragraph [ref=e70]: development environment
+        - generic [ref=e71]:
+          - generic [ref=e72]:
+            - generic [ref=e73]:
+              - generic [ref=e74]:
+                - generic [ref=e75]:
+                  - img [ref=e80]
+                  - paragraph [ref=e83]: Warp Terminal
+                - paragraph [ref=e86]: A modern terminal for agentic coding
+              - generic [ref=e87]:
+                - link "Learn More" [ref=e89] [cursor=pointer]:
+                  - /url: ./terminal
+                  - paragraph [ref=e91]: Learn More
+                - link "Download for Mac" [ref=e93] [cursor=pointer]:
+                  - /url: https://app.warp.dev/get_warp?package=dmg
+            - link [ref=e96] [cursor=pointer]:
+              - /url: ./terminal
+          - generic [ref=e98]:
+            - generic [ref=e99]:
+              - generic [ref=e100]:
+                - paragraph [ref=e106]: Oz
+                - paragraph [ref=e109]: The orchestration platform for cloud agents
+              - generic [ref=e110]:
+                - link "Learn More" [ref=e113] [cursor=pointer]:
+                  - /url: ./oz
+                  - paragraph [ref=e115]: Learn More
+                - link "Sign Up" [ref=e118] [cursor=pointer]:
+                  - /url: https://oz.warp.dev
+                  - paragraph [ref=e120]: Sign Up
+            - link [ref=e123] [cursor=pointer]:
+              - /url: ./oz
+      - generic [ref=e125]:
+        - generic [ref=e126]:
+          - paragraph [ref=e128]: Trusted by industry leaders
+          - paragraph [ref=e130]: Trusted by over 700,000 developers and thousands of engineering teams at leading companies
+        - generic [ref=e131]:
+          - generic [ref=e133]:
+            - img [ref=e136]
+            - link "Livestream" [ref=e140] [cursor=pointer]:
+              - /url: https://www.youtube.com/watch?v=GBe0X14E0GM
+              - paragraph [ref=e142]: Livestream
+          - generic [ref=e144]:
+            - img [ref=e147]
+            - link "Livestream" [ref=e151] [cursor=pointer]:
+              - /url: https://www.youtube.com/watch?v=Kw6bfR5oLuQ
+              - paragraph [ref=e153]: Livestream
+          - generic [ref=e155]:
+            - img [ref=e158]
+            - link "Case Study" [ref=e162] [cursor=pointer]:
+              - /url: ./customers/docker
+              - paragraph [ref=e164]: Case Study
+          - link "Launch Partner" [ref=e170] [cursor=pointer]:
+            - /url: https://cloud.google.com/blog/products/ai-machine-learning/gemini-3-flash-for-enterprises
+            - paragraph [ref=e172]: Launch Partner
+          - link "Course Partner" [ref=e178] [cursor=pointer]:
+            - /url: https://themodernsoftware.dev/
+            - paragraph [ref=e180]: Course Partner
+        - generic [ref=e185]:
+          - list:
+            - listitem [ref=e186]
+            - listitem [ref=e187]
+            - listitem [ref=e188]
+            - listitem [ref=e189]
+            - listitem [ref=e190]:
+              - img [ref=e194]
+            - listitem [ref=e196]:
+              - img [ref=e200]
+            - listitem [ref=e202]:
+              - img [ref=e206]
+            - listitem [ref=e208]:
+              - img [ref=e212]
+            - listitem [ref=e214]
+            - listitem [ref=e216]
+            - listitem [ref=e217]
+            - listitem [ref=e218]
+            - listitem [ref=e219]
+            - listitem [ref=e220]:
+              - img [ref=e224]
+            - listitem [ref=e226]:
+              - img [ref=e230]
+            - listitem [ref=e232]:
+              - img [ref=e236]
+            - listitem [ref=e238]:
+              - img [ref=e242]
+            - listitem [ref=e244]
+            - listitem [ref=e246]
+            - listitem [ref=e247]
+            - listitem [ref=e248]
+            - listitem [ref=e249]
+            - listitem [ref=e250]:
+              - img [ref=e254]
+            - listitem [ref=e256]:
+              - img [ref=e260]
+            - listitem [ref=e262]:
+              - img [ref=e266]
+            - listitem [ref=e268]:
+              - img [ref=e272]
+            - listitem [ref=e274]
+            - listitem [ref=e276]
+            - listitem [ref=e277]
+            - listitem [ref=e278]
+            - listitem [ref=e279]
+            - listitem [ref=e280]:
+              - img [ref=e284]
+            - listitem [ref=e286]:
+              - img [ref=e290]
+            - listitem [ref=e292]:
+              - img [ref=e296]
+            - listitem [ref=e298]:
+              - img [ref=e302]
+            - listitem [ref=e304]
+      - generic [ref=e306]:
+        - paragraph [ref=e309]: Don’t take our word for it
+        - generic [ref=e311]:
+          - generic [ref=e316]:
+            - generic [ref=e317]:
+              - paragraph [ref=e320]: Marco Casalaina
+              - paragraph [ref=e323]: /
+              - paragraph [ref=e326]: VP Products, Core AI and AI Futurist
+            - paragraph [ref=e329]: “Turn minutes into seconds, things that would normally take me 10 minutes instead take just a few seconds to do with Warp."
+          - generic [ref=e334]:
+            - generic [ref=e335]:
+              - paragraph [ref=e338]: Kiyu Gabriel
+              - paragraph [ref=e341]: /
+              - paragraph [ref=e344]: Field CTO
+            - paragraph [ref=e347]: “Warp is the single greatest productivity tool I've ever used in my 30-year career in tech.”
+          - generic [ref=e352]:
+            - generic [ref=e353]:
+              - paragraph [ref=e356]: Yash Patil
+              - paragraph [ref=e359]: /
+              - paragraph [ref=e362]: Technical Staff at OpenAI
+            - paragraph [ref=e365]: “Warp is absolutely amazing. It has transformed my terminal workflow.”
+      - generic [ref=e367]:
+        - generic [ref=e368]:
+          - paragraph [ref=e370]: IN THE PRESS
+          - paragraph [ref=e372]: News and announcements
+          - link "See all press" [ref=e375] [cursor=pointer]:
+            - /url: ./press
+            - paragraph [ref=e377]: See all press
+        - generic [ref=e380]:
+          - link "Warp unveils new software for collaborative AI coding Fastcompany" [ref=e384] [cursor=pointer]:
+            - /url: https://www.fastcompany.com/91489692/warp-unveils-new-software-for-collaborative-ai-coding
+            - heading "Warp unveils new software for collaborative AI coding" [level=5] [ref=e386]
+            - heading "Fastcompany" [level=2] [ref=e389]
+          - link "Transforming the Command Line at Warp Speed Sequoia Capital" [ref=e393] [cursor=pointer]:
+            - /url: https://sequoiacap.com/article/warp-spotlight/
+            - heading "Transforming the Command Line at Warp Speed" [level=5] [ref=e395]
+            - heading "Sequoia Capital" [level=2] [ref=e398]
+          - 'link "Start with a prompt: Warps AI coding mandate First Round" [ref=e402] [cursor=pointer]':
+            - /url: https://www.firstround.com/ai/warp
+            - 'heading "Start with a prompt: Warps AI coding mandate" [level=5] [ref=e404]'
+            - heading "First Round" [level=2] [ref=e407]
+          - link "Warp's new agentic development environment helps developers work with Al coding agents Fastcompany" [ref=e411] [cursor=pointer]:
+            - /url: https://www.fastcompany.com/91356732/warps-new-agentic-development-environment-helps-developers-work-with-ai-coding-agents
+            - heading "Warp's new agentic development environment helps developers work with Al coding agents" [level=5] [ref=e413]
+            - heading "Fastcompany" [level=2] [ref=e416]
+          - 'link "Vibe coding is dead: Agentic swarm coding is the new enterprise moat Venture Beat" [ref=e420] [cursor=pointer]':
+            - /url: https://venturebeat.com/ai/vibe-coding-is-dead-agentic-swarm-coding-is-the-new-enterprise-moat
+            - 'heading "Vibe coding is dead: Agentic swarm coding is the new enterprise moat" [level=5] [ref=e422]'
+            - heading "Venture Beat" [level=2] [ref=e425]
+          - link "AI Won't Replace Developers, It Will Make the Best Ones Indispensable DevOps Digest" [ref=e429] [cursor=pointer]:
+            - /url: https://www.devopsdigest.com/ai-wont-replace-developers-it-will-make-the-best-ones-indispensable
+            - heading "AI Won't Replace Developers, It Will Make the Best Ones Indispensable" [level=5] [ref=e431]
+            - heading "DevOps Digest" [level=2] [ref=e434]
+          - link "Goodbye IDE. Hello ADE? Turing Post" [ref=e438] [cursor=pointer]:
+            - /url: https://www.turingpost.com/p/warp
+            - heading "Goodbye IDE. Hello ADE?" [level=5] [ref=e440]
+            - heading "Turing Post" [level=2] [ref=e443]
+      - generic [ref=e445]:
+        - generic [ref=e446]:
+          - generic [ref=e447]:
+            - paragraph [ref=e449]: careers
+            - paragraph [ref=e451]: Join our team
+            - paragraph [ref=e453]: "We're building a big future: the platform where developers and AI agents ship software together. Come build it with us."
+          - link "Careers" [ref=e456] [cursor=pointer]:
+            - /url: ./careers
+            - paragraph [ref=e458]: Careers
+        - list [ref=e464]:
+          - listitem [ref=e465]:
+            - link "Analytics Engineer Remote - New York" [ref=e466] [cursor=pointer]:
+              - /url: https://job-boards.greenhouse.io/warp/jobs/5828901004
+              - heading "Analytics Engineer" [level=3] [ref=e467]
+              - paragraph [ref=e468]: Remote - New York
+          - listitem [ref=e469]:
+            - link "Growth Marketing Lead Remote - New York" [ref=e470] [cursor=pointer]:
+              - /url: https://job-boards.greenhouse.io/warp/jobs/5728151004
+              - heading "Growth Marketing Lead" [level=3] [ref=e471]
+              - paragraph [ref=e472]: Remote - New York
+          - listitem [ref=e473]:
+            - link "Implementation Engineer Remote - New York" [ref=e474] [cursor=pointer]:
+              - /url: https://job-boards.greenhouse.io/warp/jobs/5832041004
+              - heading "Implementation Engineer" [level=3] [ref=e475]
+              - paragraph [ref=e476]: Remote - New York
+          - listitem [ref=e477]:
+            - link "Software Engineer Remote - New York" [ref=e478] [cursor=pointer]:
+              - /url: https://job-boards.greenhouse.io/warp/jobs/4324888004
+              - heading "Software Engineer" [level=3] [ref=e479]
+              - paragraph [ref=e480]: Remote - New York
+    - contentinfo [ref=e484]:
+      - generic [ref=e485]:
+        - generic [ref=e486]:
+          - generic [ref=e487]:
+            - img [ref=e490]
+            - img [ref=e494]
+          - link "All Systems Operational" [ref=e496] [cursor=pointer]:
+            - /url: https://status.warp.dev/
+            - generic [ref=e500]: All Systems Operational
+        - generic [ref=e501]:
+          - generic [ref=e503]:
+            - paragraph [ref=e505]: Features
+            - generic [ref=e506]:
+              - paragraph [ref=e508]:
+                - link "Code" [ref=e509] [cursor=pointer]:
+                  - /url: ./code
+              - paragraph [ref=e511]:
+                - link "Agents" [ref=e512] [cursor=pointer]:
+                  - /url: ./agents
+              - paragraph [ref=e514]:
+                - link "Terminal" [ref=e515] [cursor=pointer]:
+                  - /url: ./terminal
+              - paragraph [ref=e517]:
+                - link "Drive" [ref=e518] [cursor=pointer]:
+                  - /url: ./drive
+              - paragraph [ref=e520]:
+                - link "Security" [ref=e521] [cursor=pointer]:
+                  - /url: ./legal/security
+              - paragraph [ref=e523]:
+                - link "Changelog" [ref=e524] [cursor=pointer]:
+                  - /url: https://docs.warp.dev/getting-started/changelog
+          - generic [ref=e525]:
+            - paragraph [ref=e527]: Explore
+            - generic [ref=e528]:
+              - paragraph [ref=e530]:
+                - link "Pricing" [ref=e531] [cursor=pointer]:
+                  - /url: ./pricing
+              - paragraph [ref=e533]:
+                - link "Download" [ref=e534] [cursor=pointer]:
+                  - /url: ./download
+              - paragraph [ref=e536]:
+                - link "Documentation" [ref=e537] [cursor=pointer]:
+                  - /url: https://docs.warp.dev/getting-started/readme
+              - paragraph [ref=e539]:
+                - link "Enterprise" [ref=e540] [cursor=pointer]:
+                  - /url: ./enterprise
+              - paragraph [ref=e542]:
+                - link "Do Things with Warp" [ref=e543] [cursor=pointer]:
+                  - /url: https://dothings.warp.dev/
+              - paragraph [ref=e545]:
+                - link "Terminus" [ref=e546] [cursor=pointer]:
+                  - /url: https://www.warp.dev/terminus
+          - generic [ref=e547]:
+            - paragraph [ref=e549]: Company
+            - generic [ref=e550]:
+              - paragraph [ref=e552]:
+                - link "About" [ref=e553] [cursor=pointer]:
+                  - /url: ./about
+              - paragraph [ref=e555]:
+                - link "Careers" [ref=e556] [cursor=pointer]:
+                  - /url: ./careers
+              - paragraph [ref=e558]:
+                - link "Press" [ref=e559] [cursor=pointer]:
+                  - /url: ./press
+              - paragraph [ref=e561]:
+                - link "How we work" [ref=e562] [cursor=pointer]:
+                  - /url: https://notion.warp.dev/
+              - paragraph [ref=e564]:
+                - link "Contact" [ref=e565] [cursor=pointer]:
+                  - /url: ./contact
+              - paragraph [ref=e567]:
+                - link "Blog" [ref=e568] [cursor=pointer]:
+                  - /url: https://www.warp.dev/blog
+              - paragraph [ref=e570]:
+                - link "Privacy" [ref=e571] [cursor=pointer]:
+                  - /url: ./privacy
+              - paragraph [ref=e573]:
+                - link "FAQs" [ref=e574] [cursor=pointer]:
+                  - /url: ./faq
+              - paragraph [ref=e576]:
+                - link "Terms" [ref=e577] [cursor=pointer]:
+                  - /url: ./legal/terms-of-service
+      - generic [ref=e578]:
+        - img [ref=e581]
+        - generic [ref=e582]:
+          - generic [ref=e583]:
+            - paragraph [ref=e585]: All Rights Reserved ©️ 2026
+            - paragraph [ref=e589]:
+              - link "SOC 2 CERTIFIED" [ref=e590] [cursor=pointer]:
+                - /url: ./legal/security
+          - generic [ref=e591]:
+            - link [ref=e592] [cursor=pointer]:
+              - /url: https://twitter.com/warpdotdev
+              - img [ref=e595]
+            - link [ref=e597] [cursor=pointer]:
+              - /url: https://www.youtube.com/@warpdotdev
+              - img [ref=e600]
+            - link [ref=e602] [cursor=pointer]:
+              - /url: https://www.tiktok.com/@warp.dev
+              - img [ref=e605]
+            - link [ref=e607] [cursor=pointer]:
+              - /url: https://github.com/warpdotdev
+            - link [ref=e609] [cursor=pointer]:
+              - /url: https://bsky.app/profile/warp.dev
+              - img [ref=e612]
+            - link [ref=e614] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/warpdotdev
+            - link [ref=e616] [cursor=pointer]:
+              - /url: https://go.warp.dev/join-preview
+    - contentinfo [ref=e621]:
+      - generic [ref=e622]:
+        - generic [ref=e623]:
+          - heading "All Downloads" [level=1] [ref=e625]
+          - heading "Get Warp today" [level=1] [ref=e627]
+        - heading "Get early access to unreleased and experimental features with Warp Preview" [level=1] [ref=e629]:
+          - text: Get early access to unreleased and experimental features with
+          - link "Warp Preview" [ref=e630] [cursor=pointer]:
+            - /url: https://warp.dev/download-preview
+      - generic [ref=e631]:
+        - generic [ref=e632]:
+          - generic [ref=e633]:
+            - img [ref=e636]
+            - heading "Mac" [level=2] [ref=e639]
+          - link "macOS Version 10.14+" [ref=e641] [cursor=pointer]:
+            - /url: https://app.warp.dev/get_warp?package=dmg
+            - generic [ref=e642]:
+              - paragraph [ref=e644]: macOS
+              - paragraph [ref=e646]: Version 10.14+
+          - generic [ref=e650] [cursor=pointer]:
+            - button "$" [ref=e652]:
+              - generic [ref=e653]:
+                - generic [ref=e654]: $
+                - generic [ref=e655]: ✓
+            - paragraph [ref=e657]: brew install --cask warp
+        - generic [ref=e658]:
+          - generic [ref=e659]:
+            - img [ref=e662]
+            - heading "Linux" [level=2] [ref=e665]
+          - generic [ref=e666]:
+            - link ".deb Debian, Ubuntu" [ref=e668] [cursor=pointer]:
+              - /url: https://app.warp.dev/get_warp?package=deb
+              - generic [ref=e669]:
+                - paragraph [ref=e671]: .deb
+                - paragraph [ref=e673]: Debian, Ubuntu
+            - link ".rpm Red Hat, Fedora, SUSE" [ref=e677] [cursor=pointer]:
+              - /url: https://app.warp.dev/get_warp?package=rpm
+              - generic [ref=e678]:
+                - paragraph [ref=e680]: .rpm
+                - paragraph [ref=e682]: Red Hat, Fedora, SUSE
+          - generic [ref=e685]:
+            - generic [ref=e686]:
+              - heading ".deb" [level=2] [ref=e688]
+              - generic [ref=e689]:
+                - link "x64" [ref=e690] [cursor=pointer]:
+                  - /url: https://app.warp.dev/get_warp?package=deb
+                  - heading "x64" [level=2] [ref=e692]
+                - link "ARM64" [ref=e693] [cursor=pointer]:
+                  - /url: https://app.warp.dev/get_warp?package=deb_arm64
+                  - heading "ARM64" [level=2] [ref=e695]
+            - generic [ref=e697]:
+              - heading ".rpm" [level=2] [ref=e699]
+              - generic [ref=e700]:
+                - link "x64" [ref=e701] [cursor=pointer]:
+                  - /url: https://app.warp.dev/get_warp?package=rpm
+                  - heading "x64" [level=2] [ref=e703]
+                - link "ARM64" [ref=e704] [cursor=pointer]:
+                  - /url: https://app.warp.dev/get_warp?package=rpm_arm64
+                  - heading "ARM64" [level=2] [ref=e706]
+            - generic [ref=e708]:
+              - generic [ref=e709]:
+                - heading ".tar.zst" [level=2] [ref=e711]
+                - heading "Arch Linux" [level=2] [ref=e713]
+              - generic [ref=e714]:
+                - link "x64" [ref=e715] [cursor=pointer]:
+                  - /url: https://app.warp.dev/get_warp?package=pacman
+                  - heading "x64" [level=2] [ref=e717]
+                - link "ARM64" [ref=e718] [cursor=pointer]:
+                  - /url: https://app.warp.dev/get_warp?package=pacman_arm64
+                  - heading "ARM64" [level=2] [ref=e720]
+            - generic [ref=e722]:
+              - heading "AppImage" [level=2] [ref=e724]
+              - generic [ref=e725]:
+                - link "x64" [ref=e726] [cursor=pointer]:
+                  - /url: https://app.warp.dev/get_warp?package=appimage
+                  - heading "x64" [level=2] [ref=e728]
+                - link "ARM64" [ref=e729] [cursor=pointer]:
+                  - /url: https://app.warp.dev/get_warp?package=appimage_arm64
+                  - heading "ARM64" [level=2] [ref=e731]
+        - generic [ref=e732]:
+          - generic [ref=e733]:
+            - img [ref=e736]
+            - heading "Windows" [level=2] [ref=e739]
+          - generic [ref=e740]:
+            - link ".exe Windows 11/10 x64" [ref=e742] [cursor=pointer]:
+              - /url: https://app.warp.dev/get_warp?package=exe_x86_64
+              - generic [ref=e743]:
+                - paragraph [ref=e745]: .exe
+                - paragraph [ref=e747]: Windows 11/10 x64
+            - link ".exe Windows 11/10 ARM64" [ref=e751] [cursor=pointer]:
+              - /url: https://app.warp.dev/get_warp?package=exe_arm64
+              - generic [ref=e752]:
+                - paragraph [ref=e754]: .exe
+                - paragraph [ref=e756]: Windows 11/10 ARM64
+          - generic [ref=e759]:
+            - heading ".exe" [level=2] [ref=e761]
+            - generic [ref=e762]:
+              - link "x64" [ref=e763] [cursor=pointer]:
+                - /url: https://app.warp.dev/get_warp?package=exe_x86_64
+                - heading "x64" [level=2] [ref=e765]
+              - link "ARM64" [ref=e766] [cursor=pointer]:
+                - /url: https://app.warp.dev/get_warp?package=exe_arm64
+                - heading "ARM64" [level=2] [ref=e768]
+          - generic [ref=e770] [cursor=pointer]:
+            - button "$" [ref=e772]:
+              - generic [ref=e773]:
+                - generic [ref=e774]: $
+                - generic [ref=e775]: ✓
+            - paragraph [ref=e777]: winget install Warp.Warp
+  - img [ref=e778]
+  - img [ref=e781]
+  - img [ref=e791]
+  - img [ref=e799]
+  - img [ref=e818]
+  - img [ref=e826]
+  - img [ref=e834]
+  - img [ref=e849]
+  - img [ref=e859]
+  - img [ref=e861]
+  - img [ref=e863]
+  - img [ref=e864]
+  - img [ref=e866]
+  - img [ref=e868]
+  - img [ref=e871]
+  - img [ref=e875]
+  - img [ref=e882]
